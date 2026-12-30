@@ -1,7 +1,7 @@
 import React from "react";
 import {
   CREDENTIALS,
-  LEADERSHIP_INITIATIVES,
+  HONORS_AND_COMMUNITY,
   SKILL_GROUPS,
 } from "@/data/portfolio";
 
@@ -59,10 +59,10 @@ export default function Background() {
 
           <div className="lg:col-span-5">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
-              Mentorship &amp; Social Impact
+              Honors &amp; Community
             </h3>
             <div className="mt-4 divide-y divide-border border border-border bg-surface">
-              {LEADERSHIP_INITIATIVES.map((item) => (
+              {HONORS_AND_COMMUNITY.map((item) => (
                 <div
                   key={item.title}
                   className="p-6 transition-colors duration-150 hover:bg-surface-subtle/60"

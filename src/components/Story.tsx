@@ -111,6 +111,10 @@ export default function Story() {
                 {paragraph}
               </p>
             ))}
+
+            <p className="border-t border-border pt-5 font-mono text-xs italic text-fg-subtle">
+              “{PROFILE.motto}”
+            </p>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
 import {
@@ -14,6 +14,12 @@ import {
 import CaseStudyDrawer from "@/components/CaseStudyDrawer";
 import DesignLightbox from "@/components/DesignLightbox";
 
+function getCategoryCount(category: WorkCategory): number {
+  if (category === "All") return CASE_STUDIES.length + DESIGN_WORKS.length;
+  if (category === "Design") return DESIGN_WORKS.length;
+  return CASE_STUDIES.filter((s) => s.category === category).length;
+}
+
 export default function Work() {
   const [activeCategory, setActiveCategory] = useState<WorkCategory>("All");
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
@@ -23,6 +29,19 @@ export default function Work() {
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const onOpenStudy = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const found = CASE_STUDIES.find((s) => s.id === id);
+      if (found) {
+        setActiveCategory("All");
+        setSelectedStudy(found);
+      }
+    };
+    window.addEventListener("chikoma-open-study", onOpenStudy);
+    return () => window.removeEventListener("chikoma-open-study", onOpenStudy);
+  }, []);
 
   useLayoutEffect(() => {
     const updateIndicator = () => {
@@ -98,7 +117,7 @@ export default function Work() {
       className="border-t border-border"
     >
       <div className="mx-auto max-w-[1120px] px-6 py-20 sm:px-8 sm:py-24">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
               02 / Selected Work
@@ -124,6 +143,7 @@ export default function Work() {
             />
             {WORK_CATEGORIES.map((category, idx) => {
               const isSelected = activeCategory === category;
+              const count = getCategoryCount(category);
               return (
                 <button
                   key={category}
@@ -136,11 +156,18 @@ export default function Work() {
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => setActiveCategory(category)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`relative z-10 whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                  className={`relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 sm:px-3 cursor-pointer ${
                     isSelected ? "text-fg" : "text-fg-muted hover:text-fg"
                   }`}
                 >
-                  {category}
+                  <span>{category}</span>
+                  <span
+                    className={`font-mono text-[10px] tabular-nums ${
+                      isSelected ? "text-fg-muted" : "text-fg-subtle"
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -154,7 +181,7 @@ export default function Work() {
                 {filteredStudies.map((study) => (
                   <article
                     key={study.id}
-                    className="-mx-3 grid grid-cols-1 gap-5 rounded-md px-3 py-6 transition-colors duration-150 hover:bg-surface/80 sm:py-7 lg:grid-cols-12 lg:items-start lg:gap-8"
+                    className="-ml-4 grid grid-cols-1 gap-5 border-l-2 border-l-transparent py-6 pr-3 pl-4 transition-colors duration-150 hover:border-l-fg hover:bg-surface/80 sm:py-7 lg:grid-cols-12 lg:items-start lg:gap-8"
                   >
                     <div className="lg:col-span-3">
                       <div className="flex items-center gap-2 font-mono text-xs text-fg-subtle tabular-nums">
@@ -165,8 +192,14 @@ export default function Work() {
                       <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-muted">
                         {study.category}
                       </p>
-                      <span className="mt-3 inline-flex items-center rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted">
-                        {study.status}
+                      <span className="mt-3 inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted">
+                        {study.liveUrl && (
+                          <span
+                            aria-hidden="true"
+                            className="h-[5px] w-[5px] rounded-full bg-emerald-600 dark:bg-emerald-400"
+                          />
+                        )}
+                        <span>{study.status}</span>
                       </span>
                     </div>
 
@@ -177,6 +210,11 @@ export default function Work() {
                       <p className="mt-1 font-mono text-xs text-fg-subtle">
                         {study.role}
                       </p>
+                      {study.repoName && (
+                        <p className="mt-1 font-mono text-[11px] text-fg-muted">
+                          Chikothe3rd/{study.repoName}
+                        </p>
+                      )}
                       <p className="mt-3 max-w-[58ch] text-[14px] leading-[1.65] text-fg-muted">
                         {study.summary}
                       </p>

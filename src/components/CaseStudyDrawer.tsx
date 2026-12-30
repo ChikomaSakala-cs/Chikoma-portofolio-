@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { CaseStudy } from "@/data/portfolio";
 
 interface CaseStudyDrawerProps {
@@ -14,6 +14,7 @@ export default function CaseStudyDrawer({
   onClose,
 }: CaseStudyDrawerProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   useEffect(() => {
     if (!study) return;
@@ -33,7 +34,23 @@ export default function CaseStudyDrawer({
     };
   }, [study, onClose]);
 
+  useEffect(() => {
+    if (!copiedSnippet) return;
+    const t = window.setTimeout(() => setCopiedSnippet(false), 1800);
+    return () => window.clearTimeout(t);
+  }, [copiedSnippet]);
+
   if (!study) return null;
+
+  const handleCopySnippet = async () => {
+    if (!study.snippet) return;
+    try {
+      await navigator.clipboard.writeText(study.snippet.code);
+      setCopiedSnippet(true);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   return (
     <div
@@ -71,9 +88,20 @@ export default function CaseStudyDrawer({
 
         <div className="flex-1 px-6 py-8 sm:px-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted">
-              {study.status}
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted">
+              {study.liveUrl && (
+                <span
+                  aria-hidden="true"
+                  className="h-[5px] w-[5px] rounded-full bg-emerald-600 dark:bg-emerald-400"
+                />
+              )}
+              <span>{study.status}</span>
             </span>
+            {study.repoName && (
+              <span className="font-mono text-[11px] text-fg-subtle">
+                Chikothe3rd/{study.repoName}
+              </span>
+            )}
           </div>
 
           <h3
@@ -128,6 +156,58 @@ export default function CaseStudyDrawer({
               </p>
             </section>
 
+            <section className="border-b border-border pb-7">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
+                04 / Engineering Notes
+              </h4>
+              <ul className="mt-3 space-y-2.5">
+                {study.highlights.map((note) => (
+                  <li
+                    key={note}
+                    className="flex gap-3 text-[14px] leading-[1.6] text-fg-muted"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 font-mono text-fg-subtle"
+                    >
+                      —
+                    </span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {study.snippet && (
+              <section className="border-b border-border pb-7">
+                <div className="flex items-center justify-between gap-3">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
+                    {study.snippet.label}
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={handleCopySnippet}
+                    className="inline-flex h-7 items-center gap-1 rounded-sm border border-border bg-bg px-2 font-mono text-[10px] text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg cursor-pointer"
+                  >
+                    {copiedSnippet ? (
+                      <>
+                        <Check size={11} strokeWidth={2} aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={11} strokeWidth={1.75} aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <pre className="mt-3 overflow-x-auto border border-border bg-bg p-3.5 font-mono text-[11.5px] leading-relaxed text-fg">
+                  <code>{study.snippet.code}</code>
+                </pre>
+              </section>
+            )}
+
             <section>
               <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
                 Stack &amp; Scope
@@ -172,7 +252,7 @@ export default function CaseStudyDrawer({
                   rel="noopener noreferrer"
                   className="group inline-flex items-center gap-1 font-mono text-xs text-fg-muted transition-colors duration-150 hover:text-fg"
                 >
-                  <span>View on GitHub</span>
+                  <span>GitHub Repo</span>
                   <ArrowUpRight
                     size={13}
                     strokeWidth={1.75}
