@@ -1,7 +1,7 @@
 "use client";
 
 import React, { ComponentRef, useMemo, useRef, useState } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { Html, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { JourneyNode, JourneyWorld } from "@/data/journey";
@@ -383,25 +383,25 @@ function CameraRig({
   controlsRef: React.RefObject<ComponentRef<typeof OrbitControls> | null>;
   reducedMotion: boolean;
 }) {
-  const { camera } = useThree();
   const desiredPos = useMemo(() => new THREE.Vector3(), []);
   const desiredTarget = useMemo(() => new THREE.Vector3(), []);
   const settlingRef = useRef(true);
   const lastKeyRef = useRef("");
 
-  const currentKey = `${targetPos.join(",")}|${targetLookAt.join(",")}`;
-  if (lastKeyRef.current !== currentKey) {
-    lastKeyRef.current = currentKey;
-    settlingRef.current = true;
-  }
+  useFrame((state, delta) => {
+    const currentKey = `${targetPos.join(",")}|${targetLookAt.join(",")}`;
+    if (lastKeyRef.current !== currentKey) {
+      lastKeyRef.current = currentKey;
+      settlingRef.current = true;
+    }
 
-  useFrame((_, delta) => {
     if (!settlingRef.current) return;
+    const cam = state.camera;
     desiredPos.set(targetPos[0], targetPos[1], targetPos[2]);
     desiredTarget.set(targetLookAt[0], targetLookAt[1], targetLookAt[2]);
 
     if (reducedMotion) {
-      camera.position.copy(desiredPos);
+      cam.position.copy(desiredPos);
       if (controlsRef.current) {
         controlsRef.current.target.copy(desiredTarget);
         controlsRef.current.update();
@@ -410,9 +410,9 @@ function CameraRig({
       return;
     }
 
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, desiredPos.x, 4, delta);
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, desiredPos.y, 4, delta);
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, desiredPos.z, 4, delta);
+    cam.position.x = THREE.MathUtils.damp(cam.position.x, desiredPos.x, 4, delta);
+    cam.position.y = THREE.MathUtils.damp(cam.position.y, desiredPos.y, 4, delta);
+    cam.position.z = THREE.MathUtils.damp(cam.position.z, desiredPos.z, 4, delta);
 
     if (controlsRef.current) {
       controlsRef.current.target.x = THREE.MathUtils.damp(
@@ -436,7 +436,7 @@ function CameraRig({
       controlsRef.current.update();
     }
 
-    if (camera.position.distanceTo(desiredPos) < 0.04) {
+    if (cam.position.distanceTo(desiredPos) < 0.04) {
       settlingRef.current = false;
     }
   });
