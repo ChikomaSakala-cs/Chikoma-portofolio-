@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, CornerDownLeft, Search, X } from "lucide-react";
 import { CASE_STUDIES, PROFILE } from "@/data/portfolio";
 import { downloadVCard } from "@/lib/vcard";
 
 interface PaletteItem {
   id: string;
-  group: "Case Studies" | "Live Web Apps" | "Navigate" | "Actions";
+  group: "Experience" | "Live Web Apps" | "Case Studies" | "Navigate" | "Actions";
   title: string;
   subtitle: string;
   keywords: string;
@@ -33,6 +34,7 @@ function toggleThemeGlobal() {
 }
 
 function PaletteContent({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -47,12 +49,41 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
   }, []);
 
   const allItems = useMemo<PaletteItem[]>(() => {
+    const experienceItems: PaletteItem[] = [
+      {
+        id: "exp-3d-journey",
+        group: "Experience",
+        title: "Explore My Journey in 3D",
+        subtitle: "/journey · The Chikoma Experience (5 Worlds)",
+        keywords: "3d journey world matero experience interactive threejs",
+        action: () => {
+          onClose();
+          router.push("/journey");
+        },
+      },
+      {
+        id: "exp-terminal",
+        group: "Experience",
+        title: "Open Developer Terminal",
+        subtitle: "Interactive CLI — help, about, projects, skills",
+        keywords: "terminal cli shell console easter egg matero",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new Event("chikoma-open-terminal"));
+        },
+      },
+    ];
+
     const studyItems: PaletteItem[] = CASE_STUDIES.map((study) => ({
       id: `study-${study.id}`,
       group: "Case Studies",
       title: study.title,
-      subtitle: `${study.category} · ${study.repoName ? `Chikothe3rd/${study.repoName}` : study.status}`,
-      keywords: `${study.title} ${study.category} ${study.tech.join(" ")} ${study.repoName ?? ""}`.toLowerCase(),
+      subtitle: `${study.category} · ${
+        study.repoName ? `Chikothe3rd/${study.repoName}` : study.status
+      }`,
+      keywords: `${study.title} ${study.category} ${study.tech.join(" ")} ${
+        study.repoName ?? ""
+      }`.toLowerCase(),
       action: () => {
         onClose();
         document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
@@ -81,9 +112,10 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
 
     const navItems: PaletteItem[] = [
       { id: "nav-story", label: "My Story", href: "#story" },
-      { id: "nav-work", label: "Work & Case Studies", href: "#work" },
-      { id: "nav-bg", label: "Background & Stack", href: "#background" },
-      { id: "nav-exp", label: "Experience Timeline", href: "#experience" },
+      { id: "nav-work", label: "Selected Work", href: "#work" },
+      { id: "nav-exp", label: "Professional Experience", href: "#experience" },
+      { id: "nav-bg", label: "Education & Capabilities", href: "#background" },
+      { id: "nav-lab", label: "Innovation Lab (Currently Exploring)", href: "#lab" },
       { id: "nav-contact", label: "Contact", href: "#contact" },
     ].map((nav) => ({
       id: nav.id,
@@ -93,18 +125,29 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
       keywords: `jump scroll section ${nav.label}`.toLowerCase(),
       action: () => {
         onClose();
-        const el = document.querySelector(nav.href);
-        el?.scrollIntoView({ behavior: "smooth" });
+        document.querySelector(nav.href)?.scrollIntoView({ behavior: "smooth" });
       },
     }));
 
     const actionItems: PaletteItem[] = [
       {
+        id: "act-cv",
+        group: "Actions",
+        title: "Download CV (PDF)",
+        subtitle: "Chikoma_Sakala_CV.pdf",
+        keywords: "cv resume download pdf",
+        external: true,
+        action: () => {
+          onClose();
+          window.open(PROFILE.cvUrl, "_blank", "noopener,noreferrer");
+        },
+      },
+      {
         id: "act-behance",
         group: "Actions",
         title: "Open Graphic Design Portfolio (Behance)",
         subtitle: PROFILE.behanceLabel,
-        keywords: "behance graphic design portfolio zambianscout visual".toLowerCase(),
+        keywords: "behance graphic design portfolio zambianscout visual",
         external: true,
         action: () => {
           onClose();
@@ -116,7 +159,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
         group: "Actions",
         title: "Open GitHub Profile",
         subtitle: "github.com/Chikothe3rd",
-        keywords: "github repos code chikothe3rd source".toLowerCase(),
+        keywords: "github repos code chikothe3rd source",
         external: true,
         action: () => {
           onClose();
@@ -128,7 +171,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
         group: "Actions",
         title: "Open LinkedIn Profile",
         subtitle: "linkedin.com/in/chikoma-sakala-8ab64429b/",
-        keywords: "linkedin profile connect network".toLowerCase(),
+        keywords: "linkedin profile connect network",
         external: true,
         action: () => {
           onClose();
@@ -140,7 +183,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
         group: "Actions",
         title: "Toggle Light / Dark Theme",
         subtitle: "Appearance",
-        keywords: "theme dark light mode toggle appearance".toLowerCase(),
+        keywords: "theme dark light mode toggle appearance",
         action: () => {
           toggleThemeGlobal();
           onClose();
@@ -151,7 +194,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
         group: "Actions",
         title: "Save vCard (.vcf)",
         subtitle: "Download Chikoma_Sakala.vcf",
-        keywords: "vcard contact download phone email save".toLowerCase(),
+        keywords: "vcard contact download phone email save",
         action: () => {
           downloadVCard();
           onClose();
@@ -162,7 +205,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
         group: "Actions",
         title: "Copy Email Address",
         subtitle: PROFILE.email,
-        keywords: "copy email mail gmail contact".toLowerCase(),
+        keywords: "copy email mail gmail contact",
         action: () => {
           navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
           onClose();
@@ -170,8 +213,14 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
       },
     ];
 
-    return [...liveItems, ...studyItems, ...navItems, ...actionItems];
-  }, [onClose]);
+    return [
+      ...experienceItems,
+      ...liveItems,
+      ...studyItems,
+      ...navItems,
+      ...actionItems,
+    ];
+  }, [onClose, router]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -206,6 +255,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
 
   const groups = useMemo(() => {
     const order: PaletteItem["group"][] = [
+      "Experience",
       "Live Web Apps",
       "Case Studies",
       "Navigate",
@@ -227,7 +277,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
       aria-modal="true"
       aria-label="Command palette"
       onKeyDown={handleKeyDown}
-      className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh] sm:pt-[15vh]"
+      className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh] sm:pt-[14vh]"
     >
       <div
         aria-hidden="true"
@@ -251,7 +301,7 @@ function PaletteContent({ onClose }: { onClose: () => void }) {
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
-            placeholder="Jump to a project, live app, section, or action…"
+            placeholder="Jump to 3D Journey, project, terminal, CV, or section…"
             className="h-12 flex-1 bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
           />
           <button

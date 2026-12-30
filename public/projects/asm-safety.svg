@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="ASM Safety Register Offline Inspection Schematic">
+  <rect width="1200" height="675" fill="#FAFAFA"/>
+  <rect x="44" y="44" width="1112" height="587" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <line x1="44" y1="100" x2="1156" y2="100" stroke="#E4E4E7"/>
+  <text x="76" y="79" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.6" fill="#09090B">ASM SAFETY REGISTER / OFFLINE-FIRST SITE TRIAGE</text>
+  <text x="1124" y="79" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#166534">SW.JS ACTIVE · OFFLINE READY</text>
+
+  <!-- 3 Critical Hard-Stops -->
+  <text x="76" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#71717A">CRITICAL HARD-STOP CHECKS (FAIL ANY = STOP WORK)</text>
+  <rect x="76" y="164" width="332" height="94" fill="#FAFAFA" stroke="#09090B"/>
+  <text x="100" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A">CRITICAL 01</text>
+  <text x="100" y="232" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#09090B">Ground Support</text>
+
+  <rect x="434" y="164" width="332" height="94" fill="#FAFAFA" stroke="#09090B"/>
+  <text x="458" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A">CRITICAL 02</text>
+  <text x="458" y="232" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#09090B">Fresh Air Underground</text>
+
+  <rect x="792" y="164" width="332" height="94" fill="#FAFAFA" stroke="#09090B"/>
+  <text x="816" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A">CRITICAL 03</text>
+  <text x="816" y="232" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#09090B">No Child Labour</text>
+
+  <!-- Urgency Queue -->
+  <text x="76" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#71717A">INSPECTION URGENCY TIERS (SORTED BY REVISIT PRIORITY)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    <rect x="76" y="326" width="1048" height="48" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="102" y="356" fill="#991B1B" font-weight="600">STOP WORK</text>
+    <text x="290" y="356" fill="#52525B">Triggered by any critical hazard failure regardless of average</text>
+
+    <rect x="76" y="384" width="1048" height="48" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="102" y="414" fill="#92400E" font-weight="600">HIGH</text>
+    <text x="290" y="414" fill="#52525B">Immediate follow-up scheduling &amp; remediation tracking</text>
+
+    <rect x="76" y="442" width="1048" height="48" fill="#FAFAFA" stroke="#E4E4E7"/>
+    <text x="102" y="472" fill="#27272A" font-weight="600">MEDIUM</text>
+    <text x="290" y="472" fill="#52525B">Routine revisit interval logged in local register</text>
+
+    <rect x="76" y="500" width="1048" height="48" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="102" y="530" fill="#166534" font-weight="600">LOW</text>
+    <text x="290" y="530" fill="#52525B">All 9 weighted checks compliant · Ready for CSV export</text>
+  </g>
+
+  <line x1="76" y1="568" x2="1124" y2="568" stroke="#E4E4E7"/>
+  <text x="76" y="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">SRC/RISK.JS  ·  SRC/APP.JS  ·  SW.JS  ·  EXCEL CSV EXPORT</text>
+  <text x="1124" y="600" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#09090B">asm-safety-register-chikoma.vercel.app</text>
+</svg>

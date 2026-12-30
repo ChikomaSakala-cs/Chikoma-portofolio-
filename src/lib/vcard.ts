@@ -1,4 +1,4 @@
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
 
 export function generateVCard(): string {
   const lines = [
@@ -7,12 +7,12 @@ export function generateVCard(): string {
     "N:Sakala;Chikoma;;;",
     `FN:${PROFILE.name}`,
     `TITLE:${PROFILE.roles}`,
-    "ORG:Zion Visuals / ICTAZ Licentiate Member",
+    "ORG:Chikoma Sakala · ICTAZ Licentiate Member",
     "TEL;TYPE=CELL,VOICE:+260974039280",
     `EMAIL;TYPE=PREF,INTERNET:${PROFILE.email}`,
     "ADR;TYPE=WORK:;;Lusaka;;;Zambia",
     `URL:${PROFILE.website}`,
-    `NOTE:ICTAZ Member (LI003717) | GitHub: ${PROFILE.github} | Behance: ${PROFILE.behance} | LinkedIn: ${PROFILE.linkedin}`,
+    `NOTE:ICTAZ Licentiate Member | GitHub: ${PROFILE.github} | Behance: ${PROFILE.behance} | LinkedIn: ${PROFILE.linkedin}`,
     "END:VCARD",
   ];
 

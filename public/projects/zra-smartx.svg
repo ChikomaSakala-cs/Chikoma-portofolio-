@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Smart Invoice and Tax Validator Schematic">
+  <rect width="1200" height="675" fill="#FAFAFA"/>
+  <rect x="44" y="44" width="1112" height="587" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <line x1="44" y1="100" x2="1156" y2="100" stroke="#E4E4E7"/>
+  <text x="76" y="79" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.6" fill="#09090B">ZRA-SMARTX / PRE-SUBMISSION VALIDATOR</text>
+  <text x="1124" y="79" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">XML · JSON · CSV</text>
+
+  <!-- Left panel: Original -->
+  <rect x="76" y="136" width="500" height="390" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="102" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.4" fill="#71717A">ORIGINAL INPUT</text>
+  <line x1="76" y1="192" x2="576" y2="192" stroke="#E4E4E7"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#27272A">
+    <text x="102" y="236">invoice_no : INV-2026-041</text>
+    <rect x="92" y="258" width="468" height="36" fill="#FEE2E2" opacity="0.7"/>
+    <text x="102" y="282" fill="#991B1B">tpin       : 10023-491      [INVALID]</text>
+    <rect x="92" y="308" width="468" height="36" fill="#FEF3C7" opacity="0.7"/>
+    <text x="102" y="332" fill="#92400E">issue_date : 30/06/26       [FORMAT]</text>
+    <text x="102" y="382">subtotal   : 12000.00</text>
+    <rect x="92" y="404" width="468" height="36" fill="#FEE2E2" opacity="0.7"/>
+    <text x="102" y="428" fill="#991B1B">vat_16     : 1900.00        [MISMATCH]</text>
+    <text x="102" y="482">currency   : ZMW</text>
+  </g>
+
+  <!-- Center arrow -->
+  <line x1="588" y1="331" x2="612" y2="331" stroke="#09090B" stroke-width="1.5"/>
+  <polyline points="604,324 613,331 604,338" fill="none" stroke="#09090B" stroke-width="1.5"/>
+
+  <!-- Right panel: Corrected -->
+  <rect x="624" y="136" width="500" height="390" fill="#FFFFFF" stroke="#09090B" stroke-width="1.2"/>
+  <text x="650" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.4" fill="#09090B">DETERMINISTIC FIX PREVIEW</text>
+  <line x1="624" y1="192" x2="1124" y2="192" stroke="#E4E4E7"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" fill="#18181B">
+    <text x="650" y="236">invoice_no : INV-2026-041</text>
+    <rect x="640" y="258" width="468" height="36" fill="#DCFCE7" opacity="0.8"/>
+    <text x="650" y="282" fill="#166534">tpin       : 1002349100     [FIXED]</text>
+    <rect x="640" y="308" width="468" height="36" fill="#DCFCE7" opacity="0.8"/>
+    <text x="650" y="332" fill="#166534">issue_date : 2026-06-30     [ISO-8601]</text>
+    <text x="650" y="382">subtotal   : 12000.00</text>
+    <rect x="640" y="404" width="468" height="36" fill="#DCFCE7" opacity="0.8"/>
+    <text x="650" y="428" fill="#166534">vat_16     : 1920.00        [16% EXACT]</text>
+    <text x="650" y="482">status     : READY TO EXPORT</text>
+  </g>
+
+  <!-- Footer bar -->
+  <line x1="76" y1="564" x2="1124" y2="564" stroke="#E4E4E7"/>
+  <text x="76" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">LOCAL-FIRST BROWSER WORKFLOW  ·  ACCEPT / REJECT CONTROLS  ·  AUTOMATED TESTS</text>
+  <text x="1124" y="598" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#09090B">zra-smartx.vercel.app</text>
+</svg>

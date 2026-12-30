@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Data Quality API Architecture Schematic">
+  <rect width="1200" height="675" fill="#FAFAFA"/>
+  <rect x="44" y="44" width="1112" height="587" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <line x1="44" y1="100" x2="1156" y2="100" stroke="#E4E4E7"/>
+  <text x="76" y="79" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.6" fill="#09090B">DATA QUALITY API / PYTHON &amp; FASTAPI PIPELINE</text>
+  <text x="1124" y="79" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">POST /api/profile · /docs</text>
+
+  <!-- 3 Architecture Boxes -->
+  <rect x="76" y="164" width="300" height="290" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="102" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#71717A">01 / INGEST</text>
+  <text x="102" y="236" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#09090B">Streaming Guard</text>
+  <line x1="102" y1="256" x2="350" y2="256" stroke="#E4E4E7"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#52525B">
+    <text x="102" y="294">Max payload: 2 MB</text>
+    <text x="102" y="324">Counted byte-by-byte</text>
+    <text x="102" y="354">Web UI + JSON API</text>
+    <text x="102" y="384">FastAPI transport</text>
+  </g>
+
+  <line x1="376" y1="309" x2="444" y2="309" stroke="#09090B" stroke-width="1.5"/>
+  <polyline points="436,302 445,309 436,316" fill="none" stroke="#09090B" stroke-width="1.5"/>
+
+  <rect x="450" y="164" width="300" height="290" fill="#09090B"/>
+  <text x="476" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#A1A1AA">02 / PROFILER.PY</text>
+  <text x="476" y="236" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#FAFAFA">Stdlib Engine</text>
+  <line x1="476" y1="256" x2="724" y2="256" stroke="#27272A"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#D4D4D8">
+    <text x="476" y="294">NA / null / - blanks</text>
+    <text x="476" y="324">Duplicate rows</text>
+    <text x="476" y="354">Type &amp; column errors</text>
+    <text x="476" y="384">Casing drift check</text>
+    <text x="476" y="414">Median outlier math</text>
+  </g>
+
+  <line x1="750" y1="309" x2="818" y2="309" stroke="#09090B" stroke-width="1.5"/>
+  <polyline points="810,302 819,309 810,316" fill="none" stroke="#09090B" stroke-width="1.5"/>
+
+  <rect x="824" y="164" width="300" height="290" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="850" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4" fill="#71717A">03 / OUTPUT</text>
+  <text x="850" y="236" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#09090B">Audit Report</text>
+  <line x1="850" y1="256" x2="1098" y2="256" stroke="#E4E4E7"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#27272A">
+    <text x="850" y="294">{</text>
+    <text x="866" y="322">"missing": [...],</text>
+    <text x="866" y="350">"duplicates": n,</text>
+    <text x="866" y="378">"outliers": [...],</text>
+    <text x="866" y="406">"casing": ["Lusaka"]</text>
+    <text x="850" y="434">}</text>
+  </g>
+
+  <rect x="76" y="484" width="1048" height="48" fill="#FAFAFA" stroke="#E4E4E7"/>
+  <text x="102" y="514" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#18181B">DESIGN CHOICE: MEDIAN-BASED OUTLIERS PREVENT EXTREME VALUES FROM HIDING IN THE MEAN.</text>
+
+  <line x1="76" y1="564" x2="1124" y2="564" stroke="#E4E4E7"/>
+  <text x="76" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">PYTHON STDLIB  ·  FASTAPI  ·  MAIN.PY + PROFILER.PY</text>
+  <text x="1124" y="598" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#09090B">data-quality-api-chikoma.vercel.app</text>
+</svg>
