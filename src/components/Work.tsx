@@ -139,7 +139,7 @@ export default function Work() {
             <span
               ref={indicatorRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-[4px] border border-border bg-surface transition-[transform,width] duration-200 ease-[cubic-bezier(0.2,0,0,1)]"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-[4px] border border-border bg-surface transition-[transform,width] duration-200 ease-[cubic-bezier(0.2,0,0,1)] after:absolute after:right-2 after:bottom-0.5 after:left-2 after:h-[2px] after:bg-accent"
             />
             {WORK_CATEGORIES.map((category, idx) => {
               const isSelected = activeCategory === category;
@@ -180,7 +180,7 @@ export default function Work() {
               {filteredStudies.map((study) => (
                 <article
                   key={study.id}
-                  className="-ml-4 grid grid-cols-1 gap-5 border-l-2 border-l-transparent py-6 pr-3 pl-4 transition-colors duration-150 hover:border-l-fg hover:bg-surface/80 sm:py-7 lg:grid-cols-12 lg:items-start lg:gap-8"
+                  className="-ml-4 grid grid-cols-1 gap-5 border-l-2 border-l-transparent py-6 pr-3 pl-4 transition-colors duration-150 hover:border-l-accent hover:bg-surface/80 sm:py-7 lg:grid-cols-12 lg:items-start lg:gap-8"
                 >
                   <div className="lg:col-span-3">
                     <div className="flex items-center gap-2 font-mono text-xs text-fg-subtle tabular-nums">
@@ -195,7 +195,7 @@ export default function Work() {
                       {study.liveUrl && (
                         <span
                           aria-hidden="true"
-                          className="h-[5px] w-[5px] rounded-full bg-emerald-600 dark:bg-emerald-400"
+                          className="h-[6px] w-[6px] rounded-full border border-fg/25 bg-accent"
                         />
                       )}
                       <span>{study.status}</span>

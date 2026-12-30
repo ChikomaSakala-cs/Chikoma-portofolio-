@@ -4,75 +4,76 @@ import React, { ComponentRef, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
-import { JourneyNode, JourneyWorld } from "@/data/journey";
+import { JOURNEY_CHAPTERS, JourneyChapter, JourneyNode } from "@/data/journey";
+
+const ELECTRIC_LIME = "#C6F36B";
+const CHARCOAL = "#111111";
 
 interface JourneyWorlds3DProps {
-  world: JourneyWorld;
+  chapter: JourneyChapter;
   selectedNodeId: string | null;
   visitedNodeIds: string[];
   onSelectNode: (node: JourneyNode) => void;
   reducedMotion: boolean;
 }
 
-function SculptureGeometry({
+function Sculpture({
   type,
   accent,
   structure,
   secondary,
-  isActive,
-  hovered,
+  highlighted,
 }: {
   type: JourneyNode["sculpture"];
   accent: string;
   structure: string;
   secondary: string;
-  isActive: boolean;
-  hovered: boolean;
+  highlighted: boolean;
 }) {
-  const matColor = isActive || hovered ? accent : structure;
-  const trimColor = isActive ? "#FFFFFF" : secondary;
+  const mainColor = highlighted ? accent : structure;
+  const trimColor = highlighted ? CHARCOAL : secondary;
 
   switch (type) {
     case "monolith":
       return (
         <group>
-          <mesh castShadow receiveShadow position={[0, 0.5, 0]}>
-            <boxGeometry args={[0.9, 1.5, 0.5]} />
-            <meshStandardMaterial color={matColor} roughness={0.45} metalness={0.1} />
+          <mesh castShadow receiveShadow position={[0, 0.52, 0]}>
+            <boxGeometry args={[0.9, 1.5, 0.48]} />
+            <meshStandardMaterial color={mainColor} roughness={0.45} metalness={0.08} />
           </mesh>
-          <mesh position={[0, 1.28, 0.27]}>
-            <boxGeometry args={[0.62, 0.08, 0.04]} />
-            <meshStandardMaterial color={trimColor} roughness={0.3} />
+          <mesh position={[0, 1.15, 0.26]}>
+            <boxGeometry args={[0.58, 0.07, 0.04]} />
+            <meshStandardMaterial color={highlighted ? CHARCOAL : accent} roughness={0.3} />
           </mesh>
         </group>
       );
     case "prism":
       return (
-        <group position={[0, 0.5, 0]}>
+        <group position={[0, 0.48, 0]}>
           <mesh castShadow receiveShadow rotation={[0, Math.PI / 4, 0]}>
-            <octahedronGeometry args={[0.72, 0]} />
-            <meshStandardMaterial color={matColor} roughness={0.35} metalness={0.2} />
+            <octahedronGeometry args={[0.7, 0]} />
+            <meshStandardMaterial color={mainColor} roughness={0.35} metalness={0.18} />
           </mesh>
-          <mesh receiveShadow position={[0, -0.82, 0]}>
-            <cylinderGeometry args={[0.55, 0.65, 0.35, 6]} />
-            <meshStandardMaterial color={secondary} roughness={0.6} />
+          <mesh receiveShadow position={[0, -0.78, 0]}>
+            <cylinderGeometry args={[0.52, 0.62, 0.3, 6]} />
+            <meshStandardMaterial color={trimColor} roughness={0.6} />
           </mesh>
         </group>
       );
     case "arch":
       return (
         <group>
-          <mesh castShadow receiveShadow position={[-0.45, 0.45, 0]}>
-            <boxGeometry args={[0.26, 1.4, 0.42]} />
-            <meshStandardMaterial color={matColor} roughness={0.5} />
+          <mesh castShadow receiveShadow position={[-0.44, 0.45, 0]}>
+            <boxGeometry args={[0.26, 1.38, 0.42]} />
+            <meshStandardMaterial color={mainColor} roughness={0.5} />
           </mesh>
-          <mesh castShadow receiveShadow position={[0.45, 0.45, 0]}>
-            <boxGeometry args={[0.26, 1.4, 0.42]} />
-            <meshStandardMaterial color={matColor} roughness={0.5} />
+          <mesh castShadow receiveShadow position={[0.44, 0.45, 0]}>
+            <boxGeometry args={[0.26, 1.38, 0.42]} />
+            <meshStandardMaterial color={mainColor} roughness={0.5} />
           </mesh>
           <mesh castShadow receiveShadow position={[0, 1.18, 0]}>
-            <boxGeometry args={[1.25, 0.26, 0.48]} />
-            <meshStandardMaterial color={trimColor} roughness={0.4} />
+            <boxGeometry args={[1.22, 0.24, 0.46]} />
+            <meshStandardMaterial color={highlighted ? accent : secondary} roughness={0.4} />
           </mesh>
         </group>
       );
@@ -80,11 +81,11 @@ function SculptureGeometry({
       return (
         <group>
           <mesh castShadow receiveShadow position={[0, 0.85, 0]}>
-            <boxGeometry args={[0.85, 2.2, 0.85]} />
-            <meshStandardMaterial color={matColor} roughness={0.4} metalness={0.18} />
+            <boxGeometry args={[0.84, 2.15, 0.84]} />
+            <meshStandardMaterial color={mainColor} roughness={0.42} metalness={0.14} />
           </mesh>
-          <mesh castShadow position={[0, 2.08, 0]}>
-            <boxGeometry args={[0.52, 0.26, 0.52]} />
+          <mesh castShadow position={[0, 2.04, 0]}>
+            <boxGeometry args={[0.5, 0.22, 0.5]} />
             <meshStandardMaterial color={accent} roughness={0.3} />
           </mesh>
         </group>
@@ -93,30 +94,29 @@ function SculptureGeometry({
       return (
         <group>
           <mesh castShadow receiveShadow position={[0, 0.35, 0]}>
-            <cylinderGeometry args={[0.38, 0.58, 1.2, 8]} />
-            <meshStandardMaterial color={structure} roughness={0.45} />
+            <cylinderGeometry args={[0.36, 0.54, 1.15, 8]} />
+            <meshStandardMaterial color={structure} roughness={0.48} />
           </mesh>
-          <mesh castShadow position={[0, 1.18, 0]}>
-            <sphereGeometry args={[0.32, 24, 24]} />
+          <mesh castShadow position={[0, 1.14, 0]}>
+            <sphereGeometry args={[0.3, 24, 24]} />
             <meshStandardMaterial
               color={accent}
-              roughness={0.25}
-              metalness={0.1}
+              roughness={0.28}
               emissive={accent}
-              emissiveIntensity={isActive || hovered ? 0.65 : 0.25}
+              emissiveIntensity={highlighted ? 0.45 : 0.18}
             />
           </mesh>
         </group>
       );
     case "disc":
       return (
-        <group position={[0, 0.3, 0]}>
+        <group position={[0, 0.28, 0]}>
           <mesh castShadow receiveShadow rotation={[0, 0, Math.PI / 8]}>
-            <cylinderGeometry args={[0.68, 0.68, 0.22, 24]} />
-            <meshStandardMaterial color={matColor} roughness={0.35} metalness={0.2} />
+            <cylinderGeometry args={[0.66, 0.66, 0.2, 24]} />
+            <meshStandardMaterial color={mainColor} roughness={0.38} metalness={0.16} />
           </mesh>
-          <mesh castShadow position={[0, 0.45, 0]} rotation={[0, 0, -Math.PI / 10]}>
-            <cylinderGeometry args={[0.09, 0.09, 1.1, 16]} />
+          <mesh castShadow position={[0, 0.44, 0]} rotation={[0, 0, -Math.PI / 10]}>
+            <cylinderGeometry args={[0.08, 0.08, 1.05, 16]} />
             <meshStandardMaterial color={accent} roughness={0.3} />
           </mesh>
         </group>
@@ -124,16 +124,16 @@ function SculptureGeometry({
     case "mast":
       return (
         <group>
-          <mesh castShadow receiveShadow position={[0, 0.9, 0]}>
-            <cylinderGeometry args={[0.08, 0.34, 2.3, 4]} />
-            <meshStandardMaterial color={matColor} roughness={0.4} metalness={0.25} />
+          <mesh castShadow receiveShadow position={[0, 0.88, 0]}>
+            <cylinderGeometry args={[0.08, 0.32, 2.2, 4]} />
+            <meshStandardMaterial color={mainColor} roughness={0.4} metalness={0.22} />
           </mesh>
-          <mesh position={[0, 2.1, 0]}>
-            <sphereGeometry args={[0.16, 16, 16]} />
+          <mesh position={[0, 2.04, 0]}>
+            <sphereGeometry args={[0.15, 16, 16]} />
             <meshStandardMaterial
               color={accent}
               emissive={accent}
-              emissiveIntensity={isActive || hovered ? 0.9 : 0.4}
+              emissiveIntensity={highlighted ? 0.6 : 0.25}
             />
           </mesh>
         </group>
@@ -143,16 +143,16 @@ function SculptureGeometry({
       return (
         <group>
           <mesh castShadow receiveShadow position={[-0.36, 0.3, 0.1]}>
-            <boxGeometry args={[0.5, 1.0, 0.5]} />
-            <meshStandardMaterial color={matColor} roughness={0.45} />
+            <boxGeometry args={[0.48, 0.98, 0.48]} />
+            <meshStandardMaterial color={mainColor} roughness={0.45} />
           </mesh>
-          <mesh castShadow receiveShadow position={[0.28, 0.55, -0.15]}>
-            <boxGeometry args={[0.54, 1.5, 0.54]} />
-            <meshStandardMaterial color={trimColor} roughness={0.4} />
+          <mesh castShadow receiveShadow position={[0.28, 0.54, -0.14]}>
+            <boxGeometry args={[0.52, 1.46, 0.52]} />
+            <meshStandardMaterial color={secondary} roughness={0.42} />
           </mesh>
-          <mesh castShadow receiveShadow position={[0.08, 0.15, 0.4]}>
-            <boxGeometry args={[0.38, 0.7, 0.38]} />
-            <meshStandardMaterial color={accent} roughness={0.35} />
+          <mesh castShadow receiveShadow position={[0.08, 0.14, 0.4]}>
+            <boxGeometry args={[0.36, 0.66, 0.36]} />
+            <meshStandardMaterial color={accent} roughness={0.32} />
           </mesh>
         </group>
       );
@@ -161,14 +161,14 @@ function SculptureGeometry({
 
 function InteractiveNodeMesh({
   node,
-  world,
+  chapter,
   isSelected,
   isVisited,
   onSelect,
   reducedMotion,
 }: {
   node: JourneyNode;
-  world: JourneyWorld;
+  chapter: JourneyChapter;
   isSelected: boolean;
   isVisited: boolean;
   onSelect: (node: JourneyNode) => void;
@@ -176,18 +176,18 @@ function InteractiveNodeMesh({
 }) {
   const [hovered, setHovered] = useState(false);
   const groupRef = useRef<THREE.Group>(null);
-  const isDarkWorld = world.id === "world-4" || world.id === "world-5";
+  const isDark = chapter.palette.isDark;
+  const highlighted = isSelected || hovered;
 
   useFrame((state, delta) => {
     const g = groupRef.current;
     if (!g) return;
     const baseY = node.position[1];
-    const targetY =
-      isSelected || hovered
-        ? baseY + 0.16
-        : reducedMotion
-        ? baseY
-        : baseY + Math.sin(state.clock.elapsedTime * 1.1 + node.position[0]) * 0.04;
+    const targetY = highlighted
+      ? baseY + 0.14
+      : reducedMotion
+      ? baseY
+      : baseY + Math.sin(state.clock.elapsedTime * 1.0 + node.position[0]) * 0.03;
     g.position.y = THREE.MathUtils.damp(g.position.y, targetY, 6, delta);
   });
 
@@ -209,27 +209,37 @@ function InteractiveNodeMesh({
         document.body.style.cursor = "auto";
       }}
     >
-      {/* Plinth */}
-      <mesh receiveShadow position={[0, -0.58, 0]}>
-        <cylinderGeometry args={[0.92, 1.0, 0.24, 24]} />
+      {/* Clean circular plinth with subtle lime ring when active */}
+      <mesh receiveShadow position={[0, -0.56, 0]}>
+        <cylinderGeometry args={[0.88, 0.96, 0.22, 24]} />
         <meshStandardMaterial
-          color={isDarkWorld ? "#272A32" : "#CFCBC4"}
-          roughness={0.7}
+          color={isDark ? "#262626" : "#D6D8D2"}
+          roughness={0.75}
+        />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.44, 0]}>
+        <ringGeometry args={[0.82, 0.9, 32]} />
+        <meshStandardMaterial
+          color={highlighted ? ELECTRIC_LIME : isDark ? "#3F3F3F" : "#B8BCB2"}
+          roughness={0.4}
         />
       </mesh>
 
-      <SculptureGeometry
+      <Sculpture
         type={node.sculpture}
-        accent={world.palette.accent}
-        structure={world.palette.structure}
-        secondary={world.palette.secondary}
-        isActive={isSelected}
-        hovered={hovered}
+        accent={ELECTRIC_LIME}
+        structure={chapter.palette.structure}
+        secondary={chapter.palette.secondary}
+        highlighted={highlighted}
       />
 
-      {/* Crisp HTML Pin Overlay — zero external font files */}
+      {/* Simple crisp 2D HTML label pin — no text inside 3D meshes */}
       <Html
-        position={[0, node.sculpture === "tower" || node.sculpture === "mast" ? 2.55 : 1.75, 0]}
+        position={[
+          0,
+          node.sculpture === "tower" || node.sculpture === "mast" ? 2.5 : 1.72,
+          0,
+        ]}
         center
         distanceFactor={12}
         zIndexRange={[10, 0]}
@@ -239,15 +249,19 @@ function InteractiveNodeMesh({
           onClick={() => onSelect(node)}
           className={`pointer-events-auto flex items-center gap-1.5 whitespace-nowrap rounded-sm border px-2.5 py-1 font-mono text-[10px] transition-colors cursor-pointer ${
             isSelected
-              ? "border-white bg-zinc-950 text-white"
-              : isDarkWorld
-              ? "border-zinc-700 bg-zinc-950/90 text-zinc-100 hover:border-zinc-400"
-              : "border-zinc-900/20 bg-white/95 text-zinc-900 hover:border-zinc-900"
+              ? "border-[#C6F36B] bg-[#C6F36B] font-semibold text-[#111111]"
+              : isDark
+              ? "border-neutral-700 bg-[#111111]/92 text-[#F8F9F6] hover:border-[#C6F36B]"
+              : "border-[#111111]/20 bg-[#FFFFFF]/96 text-[#111111] hover:border-[#111111]"
           }`}
         >
           <span
             className={`h-[5px] w-[5px] rounded-full ${
-              isVisited ? "bg-emerald-500" : "bg-amber-500"
+              isSelected
+                ? "bg-[#111111]"
+                : isVisited
+                ? "bg-[#C6F36B] ring-1 ring-[#111111]/25"
+                : "bg-[#737373]"
             }`}
           />
           <span>{node.title}</span>
@@ -257,114 +271,155 @@ function InteractiveNodeMesh({
   );
 }
 
-function EnvironmentBackdrop({ world }: { world: JourneyWorld }) {
-  const blocks = useMemo(() => {
-    if (world.id === "world-1") {
-      // Stylized Lusaka architectural horizon blocks
-      return [
-        { pos: [-7, 0.9, -6] as [number, number, number], size: [2.2, 1.8, 1.6] as [number, number, number] },
-        { pos: [-4, 1.2, -7] as [number, number, number], size: [1.8, 2.4, 1.8] as [number, number, number] },
-        { pos: [0.5, 0.7, -7.5] as [number, number, number], size: [3.2, 1.4, 1.5] as [number, number, number] },
-        { pos: [4.5, 1.1, -6.5] as [number, number, number], size: [2.0, 2.2, 1.6] as [number, number, number] },
-        { pos: [7.5, 0.8, -5.5] as [number, number, number], size: [2.4, 1.6, 1.5] as [number, number, number] },
-      ];
-    }
-    if (world.id === "world-2") {
-      // Academic quad colonnade
-      return [-5.5, -3.5, -1.5, 1.5, 3.5, 5.5].map((x) => ({
-        pos: [x, 1.3, -5.6] as [number, number, number],
-        size: [0.42, 2.6, 0.42] as [number, number, number],
-      }));
-    }
-    if (world.id === "world-3") {
-      // Corporate campus background volumes
-      return [
-        { pos: [-6.5, 1.8, -5.5] as [number, number, number], size: [1.8, 3.6, 1.6] as [number, number, number] },
-        { pos: [0, 2.4, -6.5] as [number, number, number], size: [2.6, 4.8, 2.0] as [number, number, number] },
-        { pos: [6.8, 2.0, -5.5] as [number, number, number], size: [2.0, 4.0, 1.8] as [number, number, number] },
-      ];
-    }
-    if (world.id === "world-4") {
-      // Clean laboratory perimeter pylons
-      return [-6, -3, 3, 6].map((x) => ({
-        pos: [x, 1.6, -5.2] as [number, number, number],
-        size: [0.22, 3.2, 0.22] as [number, number, number],
-      }));
-    }
-    // World 05 — Futuristic African city skyline
-    return [
-      { pos: [-7.5, 2.2, -7] as [number, number, number], size: [1.6, 4.4, 1.6] as [number, number, number] },
-      { pos: [-5.2, 3.1, -8] as [number, number, number], size: [1.4, 6.2, 1.4] as [number, number, number] },
-      { pos: [-2.8, 2.6, -7.2] as [number, number, number], size: [1.8, 5.2, 1.6] as [number, number, number] },
-      { pos: [0, 4.1, -8.8] as [number, number, number], size: [2.2, 8.2, 2.0] as [number, number, number] },
-      { pos: [2.8, 2.9, -7.4] as [number, number, number], size: [1.7, 5.8, 1.6] as [number, number, number] },
-      { pos: [5.4, 3.4, -8.2] as [number, number, number], size: [1.5, 6.8, 1.5] as [number, number, number] },
-      { pos: [7.6, 2.0, -6.8] as [number, number, number], size: [1.6, 4.0, 1.6] as [number, number, number] },
-    ];
-  }, [world.id]);
-
-  const isDarkWorld = world.id === "world-4" || world.id === "world-5";
+/**
+ * Shared continuous pathway spine spanning Chapter 1 (z = 0) to Chapter 5 (z = -72).
+ * Lightweight geometry kept persistent so visitors always feel one continuous journey.
+ */
+function ContinuousPathway({ activeChapter }: { activeChapter: JourneyChapter }) {
+  const isDark = activeChapter.palette.isDark;
 
   return (
     <group>
-      {/* Ground plane */}
+      {/* Continuous ground plane */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0, 0]}
+        position={[0, 0, -36]}
         receiveShadow
       >
-        <planeGeometry args={[80, 80]} />
-        <meshStandardMaterial color={world.palette.ground} roughness={0.9} />
+        <planeGeometry args={[90, 120]} />
+        <meshStandardMaterial color={activeChapter.palette.ground} roughness={0.92} />
       </mesh>
 
-      {/* Architectural stage platform */}
-      <mesh receiveShadow position={[0, 0.08, -0.3]}>
-        <cylinderGeometry
-          args={[
-            world.id === "world-4" ? 6.4 : 7.0,
-            world.id === "world-4" ? 6.7 : 7.3,
-            0.16,
-            world.id === "world-4" ? 48 : 8,
-          ]}
-        />
+      {/* Main pathway slab */}
+      <mesh receiveShadow position={[0, 0.03, -36]}>
+        <boxGeometry args={[2.2, 0.06, 86]} />
         <meshStandardMaterial
-          color={isDarkWorld ? "#22262E" : "#EFECE7"}
-          roughness={0.75}
+          color={isDark ? "#202020" : "#EAECE6"}
+          roughness={0.85}
         />
       </mesh>
 
-      {/* Subtle architectural grid on stage */}
-      <gridHelper
-        args={[
-          28,
-          28,
-          isDarkWorld ? "#323741" : "#CFCAC2",
-          isDarkWorld ? "#232730" : "#DDD8D0",
-        ]}
-        position={[0, 0.02, 0]}
-      />
+      {/* Electric Lime continuous timeline spine */}
+      <mesh position={[0, 0.075, -36]}>
+        <boxGeometry args={[0.1, 0.02, 74]} />
+        <meshStandardMaterial
+          color={ELECTRIC_LIME}
+          emissive={ELECTRIC_LIME}
+          emissiveIntensity={isDark ? 0.35 : 0.08}
+          roughness={0.3}
+        />
+      </mesh>
 
-      {/* World-specific backdrop volumes */}
-      {blocks.map((b, i) => (
-        <mesh key={i} castShadow receiveShadow position={b.pos}>
-          <boxGeometry args={b.size} />
+      {/* Lightweight station marker rings for all 5 chronological chapters */}
+      {JOURNEY_CHAPTERS.map((ch) => {
+        const isCurrent = ch.id === activeChapter.id;
+        return (
+          <group key={ch.id} position={[0, 0.06, ch.zOffset]}>
+            <mesh rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[isCurrent ? 6.8 : 2.1, isCurrent ? 7.05 : 2.35, 48]} />
+              <meshStandardMaterial
+                color={isCurrent ? ELECTRIC_LIME : isDark ? "#333333" : "#C6C9C1"}
+                roughness={0.5}
+              />
+            </mesh>
+            {!isCurrent && (
+              <mesh position={[0, 0.9, 0]}>
+                <cylinderGeometry args={[0.08, 0.14, 1.8, 8]} />
+                <meshStandardMaterial
+                  color={isDark ? "#383838" : "#B8BCB2"}
+                  roughness={0.6}
+                />
+              </mesh>
+            )}
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+
+/**
+ * Only the active chapter's detailed architectural environment is mounted,
+ * ensuring all 5 environments are never loaded simultaneously.
+ */
+function ActiveChapterEnvironment({ chapter }: { chapter: JourneyChapter }) {
+  const z = chapter.zOffset;
+  const isDark = chapter.palette.isDark;
+
+  const volumes = useMemo(() => {
+    switch (chapter.id) {
+      case "chapter-1":
+        // Matero/Lusaka warm architectural skyline silhouette
+        return [
+          { pos: [-6.6, 0.85, z - 5.4] as [number, number, number], size: [2.2, 1.7, 1.5] as [number, number, number] },
+          { pos: [-3.8, 1.15, z - 6.2] as [number, number, number], size: [1.7, 2.3, 1.6] as [number, number, number] },
+          { pos: [0.4, 0.65, z - 6.8] as [number, number, number], size: [3.0, 1.3, 1.4] as [number, number, number] },
+          { pos: [4.2, 1.05, z - 6.0] as [number, number, number], size: [1.9, 2.1, 1.5] as [number, number, number] },
+          { pos: [7.0, 0.75, z - 5.2] as [number, number, number], size: [2.1, 1.5, 1.4] as [number, number, number] },
+        ];
+      case "chapter-2":
+        // Cavendish University clean colonnade
+        return [-5.2, -3.2, -1.2, 1.2, 3.2, 5.2].map((x) => ({
+          pos: [x, 1.25, z - 5.2] as [number, number, number],
+          size: [0.38, 2.5, 0.38] as [number, number, number],
+        }));
+      case "chapter-3":
+        // Enterprise district progression volumes
+        return [
+          { pos: [-6.2, 1.5, z - 5.0] as [number, number, number], size: [1.6, 3.0, 1.5] as [number, number, number] },
+          { pos: [0, 2.1, z - 5.8] as [number, number, number], size: [2.3, 4.2, 1.8] as [number, number, number] },
+          { pos: [6.4, 1.8, z - 5.0] as [number, number, number], size: [1.8, 3.6, 1.6] as [number, number, number] },
+        ];
+      case "chapter-4":
+        // Restrained studio builder pylons
+        return [-5.8, -2.8, 2.8, 5.8].map((x) => ({
+          pos: [x, 1.4, z - 5.0] as [number, number, number],
+          size: [0.22, 2.8, 0.22] as [number, number, number],
+        }));
+      case "chapter-5":
+      default:
+        // Stylized futuristic African city skyline
+        return [
+          { pos: [-7.0, 2.0, z - 6.6] as [number, number, number], size: [1.5, 4.0, 1.5] as [number, number, number] },
+          { pos: [-4.8, 2.9, z - 7.4] as [number, number, number], size: [1.4, 5.8, 1.4] as [number, number, number] },
+          { pos: [-2.4, 2.4, z - 6.8] as [number, number, number], size: [1.6, 4.8, 1.5] as [number, number, number] },
+          { pos: [0, 3.8, z - 8.2] as [number, number, number], size: [2.1, 7.6, 1.9] as [number, number, number] },
+          { pos: [2.4, 2.6, z - 6.8] as [number, number, number], size: [1.6, 5.2, 1.5] as [number, number, number] },
+          { pos: [4.8, 3.2, z - 7.4] as [number, number, number], size: [1.4, 6.4, 1.4] as [number, number, number] },
+          { pos: [7.0, 1.9, z - 6.4] as [number, number, number], size: [1.5, 3.8, 1.5] as [number, number, number] },
+        ];
+    }
+  }, [chapter.id, z]);
+
+  return (
+    <group>
+      {/* Active chapter circular stage */}
+      <mesh receiveShadow position={[0, 0.08, z]}>
+        <cylinderGeometry args={[6.7, 6.95, 0.14, 48]} />
+        <meshStandardMaterial color={chapter.palette.platform} roughness={0.8} />
+      </mesh>
+
+      {/* Architectural backdrop volumes */}
+      {volumes.map((v, i) => (
+        <mesh key={i} castShadow receiveShadow position={v.pos}>
+          <boxGeometry args={v.size} />
           <meshStandardMaterial
-            color={isDarkWorld ? "#202634" : world.palette.secondary}
-            roughness={0.7}
-            metalness={isDarkWorld ? 0.25 : 0.05}
+            color={isDark ? "#202020" : chapter.palette.secondary}
+            roughness={0.72}
+            metalness={isDark ? 0.18 : 0.04}
           />
         </mesh>
       ))}
 
-      {/* Restrained horizon ring for World 05 */}
-      {world.id === "world-5" && (
-        <mesh position={[0, 4.6, -8.8]} rotation={[Math.PI / 2.2, 0, 0]}>
-          <torusGeometry args={[5.8, 0.06, 16, 96]} />
+      {/* Subtle architectural arc for Chapter 5 */}
+      {chapter.id === "chapter-5" && (
+        <mesh position={[0, 4.4, z - 8.2]} rotation={[Math.PI / 2.25, 0, 0]}>
+          <torusGeometry args={[5.5, 0.055, 16, 80]} />
           <meshStandardMaterial
-            color={world.palette.accent}
-            emissive={world.palette.accent}
-            emissiveIntensity={0.45}
-            roughness={0.3}
+            color={ELECTRIC_LIME}
+            emissive={ELECTRIC_LIME}
+            emissiveIntensity={0.28}
+            roughness={0.35}
           />
         </mesh>
       )}
@@ -410,27 +465,27 @@ function CameraRig({
       return;
     }
 
-    cam.position.x = THREE.MathUtils.damp(cam.position.x, desiredPos.x, 4, delta);
-    cam.position.y = THREE.MathUtils.damp(cam.position.y, desiredPos.y, 4, delta);
-    cam.position.z = THREE.MathUtils.damp(cam.position.z, desiredPos.z, 4, delta);
+    cam.position.x = THREE.MathUtils.damp(cam.position.x, desiredPos.x, 4.2, delta);
+    cam.position.y = THREE.MathUtils.damp(cam.position.y, desiredPos.y, 4.2, delta);
+    cam.position.z = THREE.MathUtils.damp(cam.position.z, desiredPos.z, 4.2, delta);
 
     if (controlsRef.current) {
       controlsRef.current.target.x = THREE.MathUtils.damp(
         controlsRef.current.target.x,
         desiredTarget.x,
-        4,
+        4.2,
         delta
       );
       controlsRef.current.target.y = THREE.MathUtils.damp(
         controlsRef.current.target.y,
         desiredTarget.y,
-        4,
+        4.2,
         delta
       );
       controlsRef.current.target.z = THREE.MathUtils.damp(
         controlsRef.current.target.z,
         desiredTarget.z,
-        4,
+        4.2,
         delta
       );
       controlsRef.current.update();
@@ -445,24 +500,24 @@ function CameraRig({
 }
 
 export default function JourneyWorlds3D({
-  world,
+  chapter,
   selectedNodeId,
   visitedNodeIds,
   onSelectNode,
   reducedMotion,
 }: JourneyWorlds3DProps) {
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const isDarkWorld = world.id === "world-4" || world.id === "world-5";
+  const isDark = chapter.palette.isDark;
 
-  const selectedNode = world.nodes.find((n) => n.id === selectedNodeId) ?? null;
+  const selectedNode = chapter.nodes.find((n) => n.id === selectedNodeId) ?? null;
 
   const camPos: [number, number, number] = selectedNode
     ? [
-        selectedNode.position[0] + 1.2,
-        selectedNode.position[1] + 2.8,
-        selectedNode.position[2] + 6.4,
+        selectedNode.position[0] + 1.1,
+        selectedNode.position[1] + 2.6,
+        selectedNode.position[2] + 6.2,
       ]
-    : world.cameraPos;
+    : chapter.cameraPos;
 
   const camTarget: [number, number, number] = selectedNode
     ? [
@@ -470,40 +525,41 @@ export default function JourneyWorlds3D({
         selectedNode.position[1] + 0.5,
         selectedNode.position[2],
       ]
-    : world.cameraTarget;
+    : chapter.cameraTarget;
 
   return (
     <>
-      <color attach="background" args={[world.palette.sky]} />
-      <fog attach="fog" args={[world.palette.fog, 14, 38]} />
+      <color attach="background" args={[chapter.palette.sky]} />
+      <fog attach="fog" args={[chapter.palette.fog, 14, 42]} />
 
-      <ambientLight intensity={isDarkWorld ? 0.45 : 0.65} />
+      <ambientLight intensity={isDark ? 0.45 : 0.68} />
       <hemisphereLight
         args={[
-          isDarkWorld ? "#94A3B8" : "#FFFFFF",
-          world.palette.ground,
-          isDarkWorld ? 0.45 : 0.55,
+          isDark ? "#9CA3AF" : "#FFFFFF",
+          chapter.palette.ground,
+          isDark ? 0.4 : 0.5,
         ]}
       />
       <directionalLight
         castShadow
-        position={[9, 14, 10]}
-        intensity={isDarkWorld ? 1.1 : 1.35}
+        position={[9, 14, chapter.zOffset + 10]}
+        intensity={isDark ? 1.1 : 1.3}
         shadow-mapSize={[1024, 1024]}
-        shadow-camera-far={40}
+        shadow-camera-far={44}
         shadow-camera-left={-12}
         shadow-camera-right={12}
         shadow-camera-top={12}
         shadow-camera-bottom={-12}
       />
 
-      <EnvironmentBackdrop world={world} />
+      <ContinuousPathway activeChapter={chapter} />
+      <ActiveChapterEnvironment chapter={chapter} />
 
-      {world.nodes.map((node) => (
+      {chapter.nodes.map((node) => (
         <InteractiveNodeMesh
           key={node.id}
           node={node}
-          world={world}
+          chapter={chapter}
           isSelected={selectedNodeId === node.id}
           isVisited={visitedNodeIds.includes(node.id)}
           onSelect={onSelectNode}

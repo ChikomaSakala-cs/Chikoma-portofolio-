@@ -63,7 +63,7 @@ export default function InnovationLab() {
                   onClick={() => setFilter(status)}
                   className={`rounded-md border px-2.5 py-1.5 font-mono text-[11px] transition-colors duration-150 cursor-pointer ${
                     active
-                      ? "border-fg bg-fg text-bg"
+                      ? "border-accent bg-accent font-medium text-accent-fg"
                       : "border-border bg-surface text-fg-muted hover:border-border-strong hover:text-fg"
                   }`}
                 >

@@ -104,9 +104,12 @@ export default function Navbar() {
             ))}
             <Link
               href="/journey"
-              className="inline-flex items-center gap-1 rounded-sm border border-border bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-fg transition-colors duration-150 hover:border-border-strong"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface px-2.5 py-1 font-mono text-[11px] font-medium text-fg transition-colors duration-150 hover:border-fg"
             >
-              <Compass size={12} strokeWidth={1.75} aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full border border-fg/25 bg-accent"
+              />
               <span>3D Journey</span>
             </Link>
           </nav>

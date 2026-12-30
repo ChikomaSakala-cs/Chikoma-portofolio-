@@ -3,27 +3,33 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Download } from "lucide-react";
-import { JOURNEY_WORLDS, JourneyNode, JourneyWorld } from "@/data/journey";
+import {
+  JOURNEY_CHAPTERS,
+  JourneyChapter,
+  JourneyNode,
+} from "@/data/journey";
 import { LINKS } from "@/data/profile";
 
 interface JourneyFallback2DProps {
-  activeWorld: JourneyWorld;
+  activeChapter: JourneyChapter;
   visitedNodeIds: string[];
-  onSelectWorld: (index: number) => void;
+  onSelectChapter: (index: number) => void;
   onSelectNode: (node: JourneyNode) => void;
   selectedNodeId: string | null;
   reason?: string;
 }
 
 export default function JourneyFallback2D({
-  activeWorld,
+  activeChapter,
   visitedNodeIds,
-  onSelectWorld,
+  onSelectChapter,
   onSelectNode,
   selectedNodeId,
   reason,
 }: JourneyFallback2DProps) {
-  const activeIdx = JOURNEY_WORLDS.findIndex((w) => w.id === activeWorld.id);
+  const activeIdx = JOURNEY_CHAPTERS.findIndex(
+    (c) => c.id === activeChapter.id
+  );
 
   return (
     <div className="mx-auto flex h-full w-full max-w-[1120px] flex-col overflow-y-auto px-6 pt-24 pb-32 sm:px-8">
@@ -35,18 +41,19 @@ export default function JourneyFallback2D({
 
       <div className="border-b border-border pb-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
-          World {activeWorld.number} · {activeWorld.theme}
+          Chapter {activeChapter.number} of {JOURNEY_CHAPTERS.length} ·{" "}
+          {activeChapter.label}
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-4xl">
-          {activeWorld.name}
+          {activeChapter.name}
         </h2>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-fg-muted">
-          {activeWorld.intro}
+          {activeChapter.intro}
         </p>
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {activeWorld.nodes.map((node) => {
+        {activeChapter.nodes.map((node) => {
           const isVisited = visitedNodeIds.includes(node.id);
           const isSelected = selectedNodeId === node.id;
           return (
@@ -54,9 +61,9 @@ export default function JourneyFallback2D({
               key={node.id}
               type="button"
               onClick={() => onSelectNode(node)}
-              className={`group flex flex-col justify-between border p-6 text-left transition-colors duration-150 cursor-pointer ${
+              className={`group flex flex-col justify-between border p-5 text-left transition-colors duration-150 cursor-pointer ${
                 isSelected
-                  ? "border-fg bg-surface"
+                  ? "border-accent bg-surface ring-1 ring-accent"
                   : "border-border bg-surface hover:border-border-strong"
               }`}
             >
@@ -66,15 +73,20 @@ export default function JourneyFallback2D({
                     {node.eyebrow}
                   </span>
                   {isVisited && (
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-fg">
                       <Check size={11} strokeWidth={2} aria-hidden="true" />
-                      Visited
+                      Read
                     </span>
                   )}
                 </div>
-                <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.015em] text-fg">
+                <h3 className="mt-2 text-[16px] font-semibold tracking-[-0.015em] text-fg">
                   {node.title}
                 </h3>
+                {node.role && (
+                  <p className="mt-1 font-mono text-[11px] text-fg-subtle">
+                    {node.role}
+                  </p>
+                )}
                 <p className="mt-2 text-[13px] leading-[1.6] text-fg-muted">
                   {node.summary}
                 </p>
@@ -94,50 +106,50 @@ export default function JourneyFallback2D({
         })}
       </div>
 
-      {activeWorld.id === "world-5" && (
+      {activeChapter.id === "chapter-5" && (
         <div className="mt-10 border border-border bg-surface p-6 sm:p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
-            Closing Chapter
+            End of Chapters 01–05
           </p>
           <h3 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-fg">
             THE JOURNEY IS STILL BEING WRITTEN.
           </h3>
           <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/#work"
+              className="inline-flex h-10 items-center rounded-md border border-accent bg-accent px-4 text-xs font-semibold text-accent-fg hover:brightness-95"
+            >
+              Explore My Work
+            </Link>
             <a
               href={LINKS.cvUrl}
               download="Chikoma_Sakala_CV.pdf"
-              className="inline-flex h-10 items-center gap-1.5 rounded-md bg-fg px-4 text-xs font-medium text-bg"
+              className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-bg px-4 text-xs font-medium text-fg hover:border-border-strong"
             >
               <Download size={13} strokeWidth={1.75} aria-hidden="true" />
-              <span>View My CV</span>
+              <span>Download My CV</span>
             </a>
-            <Link
-              href="/#work"
-              className="inline-flex h-10 items-center rounded-md border border-border bg-bg px-4 text-xs font-medium text-fg hover:border-border-strong"
-            >
-              Explore My Projects
-            </Link>
             <Link
               href="/#contact"
               className="inline-flex h-10 items-center rounded-md border border-border bg-bg px-4 text-xs font-medium text-fg hover:border-border-strong"
             >
-              Contact Me
+              Let&apos;s Connect
             </Link>
           </div>
         </div>
       )}
 
-      <div className="mt-8 flex items-center justify-between text-xs font-mono text-fg-subtle">
+      <div className="mt-8 flex items-center justify-between font-mono text-xs text-fg-subtle">
         <span>
-          Chapter {activeIdx + 1} of {JOURNEY_WORLDS.length}
+          Chapter {activeIdx + 1} of {JOURNEY_CHAPTERS.length}
         </span>
-        {activeIdx < JOURNEY_WORLDS.length - 1 && (
+        {activeIdx < JOURNEY_CHAPTERS.length - 1 && (
           <button
             type="button"
-            onClick={() => onSelectWorld(activeIdx + 1)}
+            onClick={() => onSelectChapter(activeIdx + 1)}
             className="text-fg underline underline-offset-4 cursor-pointer"
           >
-            Next: {JOURNEY_WORLDS[activeIdx + 1].name} →
+            Next: {JOURNEY_CHAPTERS[activeIdx + 1].name} →
           </button>
         )}
       </div>

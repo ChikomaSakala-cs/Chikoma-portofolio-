@@ -43,10 +43,10 @@ export default function Experience() {
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[32px] top-[8px] h-[7px] w-[7px] rounded-full border transition-colors duration-150 sm:-left-[44px] ${
+                  className={`absolute -left-[32px] top-[8px] h-[8px] w-[8px] rounded-full border transition-colors duration-150 sm:-left-[44.5px] ${
                     isExpanded
-                      ? "border-fg bg-fg"
-                      : "border-fg-muted bg-bg group-hover:border-fg group-hover:bg-fg"
+                      ? "border-fg bg-accent"
+                      : "border-fg-muted bg-bg group-hover:border-fg group-hover:bg-accent"
                   }`}
                 />
 

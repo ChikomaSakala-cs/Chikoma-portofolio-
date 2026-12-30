@@ -18,8 +18,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          backgroundColor: "#09090B",
-          color: "#FAFAFA",
+          backgroundColor: "#111111",
+          color: "#F8F9F6",
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -27,30 +27,38 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "center",
             fontSize: 20,
-            color: "#A1A1AA",
+            color: "#737373",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
           }}
         >
-          <span>CHIKOMA.</span>
+          <span style={{ color: "#F8F9F6", fontWeight: 600 }}>CHIKOMA.</span>
           <span>LUSAKA, ZAMBIA</span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div
             style={{
-              fontSize: 64,
+              width: 64,
+              height: 6,
+              backgroundColor: "#C6F36B",
+            }}
+          />
+          <div
+            style={{
+              fontSize: 54,
               fontWeight: 600,
-              lineHeight: 1.08,
+              lineHeight: 1.12,
               letterSpacing: "-0.03em",
-              maxWidth: 940,
+              maxWidth: 980,
             }}
           >
-            I build technology that solves real problems.
+            Software Engineer | IT Support | AI Enthusiast | Digital Specialist
           </div>
-          <div style={{ fontSize: 26, color: "#A1A1AA", maxWidth: 880 }}>
-            Chikoma Sakala · Software Engineering, AI, Cybersecurity, IT Systems &amp; Visual Design
+          <div style={{ fontSize: 24, color: "#A3A3A3", maxWidth: 880 }}>
+            Chikoma Sakala · Practical software, enterprise IT systems &amp; 3D career journey
           </div>
         </div>
 
@@ -58,14 +66,14 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #27272A",
+            borderTop: "1px solid #262626",
             paddingTop: 28,
             fontSize: 20,
-            color: "#D4D4D8",
+            color: "#737373",
           }}
         >
-          <span>BSc Computing (Merit) · ICTAZ Licentiate Member</span>
-          <span>chikoma-portofolio.vercel.app</span>
+          <span style={{ color: "#F8F9F6" }}>BSc Computing (Merit) · ICTAZ Licentiate Member</span>
+          <span style={{ color: "#C6F36B" }}>chikoma-portofolio.vercel.app</span>
         </div>
       </div>
     ),

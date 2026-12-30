@@ -15,14 +15,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chikoma Sakala — Software Developer & Technology Portfolio",
+  title:
+    "Chikoma Sakala — Software Engineer | IT Support | AI Enthusiast | Digital Specialist",
   description:
-    "I build technology that solves real problems. Portfolio of Chikoma Sakala, a Zambian computing graduate and software developer working across web engineering, AI, IT systems, cybersecurity, and visual design.",
+    "Software Engineer, IT Support, AI Enthusiast & Digital Specialist based in Lusaka, Zambia. Practical web apps, enterprise IT systems, visual design, and an interactive 3D career journey.",
   metadataBase: new URL("https://chikoma-portofolio.vercel.app"),
   openGraph: {
-    title: "Chikoma Sakala — I build technology that solves real problems.",
+    title:
+      "Chikoma Sakala — Software Engineer | IT Support | AI Enthusiast | Digital Specialist",
     description:
-      "Zambian computing graduate and software developer building practical web apps, mining/data tools, enterprise IT systems, and visual design — plus an interactive 3D career journey.",
+      "Practical web applications, enterprise IT systems, and visual design from Lusaka, Zambia — plus an interactive 3D career journey.",
     url: "https://chikoma-portofolio.vercel.app",
     siteName: "CHIKOMA.",
     type: "website",
@@ -30,9 +32,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chikoma Sakala — Software Developer & 3D Career Journey",
+    title:
+      "Chikoma Sakala — Software Engineer | IT Support | AI Enthusiast | Digital Specialist",
     description:
-      "BSc Computing (Merit) · ICTAZ Licentiate Member · 5 live web applications · Interactive 3D career experience.",
+      "Lusaka, Zambia · BSc Computing (Merit) · ICTAZ Licentiate Member · Interactive 3D career journey.",
   },
 };
 

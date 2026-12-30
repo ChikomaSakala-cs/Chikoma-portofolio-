@@ -10,16 +10,16 @@ export default function Hero() {
       aria-labelledby="hero-heading"
       className="mx-auto w-full max-w-[1120px] px-6 pt-20 pb-16 sm:px-8 sm:pt-28 sm:pb-24"
     >
-      <div className="max-w-3xl">
+      <div className="max-w-4xl">
         <div className="animate-fade-up flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">
           <span>{PROFILE.location}</span>
           <span aria-hidden="true" className="text-border-strong">
             ·
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-2">
             <span
               aria-hidden="true"
-              className="h-[6px] w-[6px] rounded-full bg-emerald-600 dark:bg-emerald-400"
+              className="h-[7px] w-[7px] rounded-full border border-fg/25 bg-accent"
             />
             <span className="normal-case tracking-normal text-fg-muted">
               {PROFILE.availability}
@@ -29,12 +29,12 @@ export default function Hero() {
 
         <h1
           id="hero-heading"
-          className="animate-fade-up delay-50 mt-6 text-[clamp(2.2rem,5vw,3.9rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-fg"
+          className="animate-fade-up delay-50 mt-6 text-[clamp(1.75rem,3.9vw,3.15rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-fg text-balance"
         >
           {PROFILE.headline}
         </h1>
 
-        <p className="animate-fade-up delay-100 mt-6 max-w-[64ch] text-[15px] leading-[1.7] text-fg-muted sm:text-[17px]">
+        <p className="animate-fade-up delay-100 mt-6 max-w-[60ch] text-[15px] leading-[1.7] text-fg-muted sm:text-[17px]">
           {PROFILE.subheadline}
         </p>
 
@@ -48,11 +48,11 @@ export default function Hero() {
 
           <Link
             href="/journey"
-            className="group inline-flex h-11 items-center justify-center gap-2 rounded-md border border-fg/30 bg-surface px-5 text-[13px] font-medium text-fg transition-colors duration-150 hover:border-fg hover:bg-surface-subtle active:opacity-80"
+            className="group inline-flex h-11 items-center justify-center gap-2 rounded-md border border-accent bg-accent px-5 text-[13px] font-semibold text-accent-fg transition-all duration-150 hover:brightness-95 active:opacity-85"
           >
             <Compass
               size={15}
-              strokeWidth={1.75}
+              strokeWidth={2}
               aria-hidden="true"
               className="transition-transform duration-200 group-hover:rotate-12"
             />

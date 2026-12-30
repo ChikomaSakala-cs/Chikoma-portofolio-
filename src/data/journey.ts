@@ -8,7 +8,7 @@ export interface JourneyNodeLink {
 
 export interface JourneyNode {
   id: string;
-  worldId: string;
+  chapterId: string;
   title: string;
   eyebrow: string;
   position: [number, number, number];
@@ -22,86 +22,100 @@ export interface JourneyNode {
     | "cluster"
     | "mast";
   summary: string;
+  organization?: string;
+  role?: string;
+  dates?: string;
+  problemSolved?: string;
+  contribution?: string;
   details: string[];
+  technologies?: string[];
   tags: string[];
   statusNote?: string;
-  previewSrc?: string;
   links?: JourneyNodeLink[];
 }
 
-export interface JourneyWorld {
+export interface JourneyChapter {
   id: string;
   number: string;
   name: string;
   shortName: string;
+  label: string;
   subtitle: string;
   theme: string;
   intro: string;
+  zOffset: number;
   cameraPos: [number, number, number];
   cameraTarget: [number, number, number];
   palette: {
     sky: string;
     fog: string;
     ground: string;
-    accent: string;
+    platform: string;
     structure: string;
     secondary: string;
+    isDark: boolean;
   };
   nodes: JourneyNode[];
 }
 
-export const JOURNEY_WORLDS: JourneyWorld[] = [
+export const JOURNEY_STORY_TITLE =
+  "FROM MATERO TO BUILDING TECHNOLOGY FOR AFRICA.";
+
+export const JOURNEY_CHAPTERS: JourneyChapter[] = [
   {
-    id: "world-1",
+    id: "chapter-1",
     number: "01",
     name: "THE BEGINNING",
-    shortName: "Origins",
-    subtitle: "Matero, Lusaka — Early creativity, visual craft & first web work",
+    shortName: "Beginning",
+    label: "Matero, Lusaka",
+    subtitle: "Early interests, visual design & first steps into technology",
     theme: "Origins",
     intro:
-      "Every engineering journey begins somewhere grounded. For Chikoma, it began in Matero, Lusaka—pairing visual design curiosity with practical digital tools.",
-    cameraPos: [0, 5.2, 11.8],
+      "Every journey starts somewhere grounded. In Matero, Lusaka, curiosity for creativity and visual communication gradually grew into building real digital work.",
+    zOffset: 0,
+    cameraPos: [0, 5.2, 11.4],
     cameraTarget: [0, 1.0, 0],
     palette: {
-      sky: "#EDE7DF",
-      fog: "#EDE7DF",
-      ground: "#DFD5C8",
-      accent: "#B45309",
-      structure: "#3F3A34",
-      secondary: "#9C8B7A",
+      sky: "#F8F9F6",
+      fog: "#F0F2EC",
+      ground: "#E8EAE3",
+      platform: "#FFFFFF",
+      structure: "#2B2B2B",
+      secondary: "#9A9E94",
+      isDark: false,
     },
     nodes: [
       {
-        id: "w1-matero",
-        worldId: "world-1",
-        title: "Matero, Lusaka & Early Curiosity",
+        id: "c1-matero",
+        chapterId: "chapter-1",
+        title: "Matero, Lusaka — Early Interests",
         eyebrow: "Origin",
-        position: [-3.2, 0.9, 0.6],
+        position: [-3.2, 0.85, 0.7],
         sculpture: "monolith",
         summary:
-          "Growing up in Matero shaped a practical outlook on technology: tools should solve everyday problems clearly and work for real people.",
+          "Growing up in Matero shaped a practical mindset: technology should be clear, accessible, and useful for everyday problems.",
         details: [
-          "Developed an early interest in how visual communication shapes understanding.",
-          "Completed secondary education at Chunga High School (2020), including Mathematics and English.",
-          "Chose computing to pair creativity with engineering discipline.",
+          "Early interest in creativity, problem-solving, and visual communication.",
+          "Completed Grade 12 at Chunga High School (2020), including Mathematics and English.",
+          "Chose computing to connect visual creativity with practical engineering.",
         ],
-        tags: ["Matero", "Lusaka", "Foundations"],
+        tags: ["Matero", "Lusaka", "Origins"],
       },
       {
-        id: "w1-zion",
-        worldId: "world-1",
-        title: "Zion Visuals & Visual Craft",
+        id: "c1-zion",
+        chapterId: "chapter-1",
+        title: "Zion Visuals & Visual Design",
         eyebrow: "Jun 2021 – Present",
-        position: [0, 1.0, -1.0],
+        position: [0, 1.0, -0.9],
         sculpture: "prism",
         summary:
-          "Founded Zion Visuals to provide brand identity design, digital materials, and practical IT support for small businesses.",
+          "Founded Zion Visuals to deliver brand identity design, digital materials, and routine IT support for small businesses.",
         details: [
-          "Built brand systems, stationery, and digital communication assets.",
-          "Supported small-business workstations with maintenance and security updates.",
-          "Learned to balance visual craft with real client reliability.",
+          "Designed brand identities, stationery, and digital communication assets.",
+          "Provided small-business workstation maintenance and security updates.",
+          "Learned to pair visual clarity with dependable technical execution.",
         ],
-        tags: ["Brand Identity", "Graphic Design", "IT Support"],
+        tags: ["Visual Design", "Branding", "IT Support"],
         links: [
           {
             label: "Behance Graphic Design",
@@ -111,20 +125,19 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
         ],
       },
       {
-        id: "w1-lawbridge",
-        worldId: "world-1",
+        id: "c1-lawbridge",
+        chapterId: "chapter-1",
         title: "Law Bridge Zambia",
         eyebrow: "May 2023 – Jan 2024",
-        position: [3.2, 0.9, 0.6],
+        position: [3.2, 0.9, 0.7],
         sculpture: "arch",
         summary:
-          "Volunteer Web Developer and Graphic Designer helping translate legal literacy into accessible web pages and digital campaigns.",
+          "First real-world bridge between design and web development—making civic legal literacy accessible online.",
         details: [
-          "Developed and maintained organizational web pages (HTML, CSS, JS, PHP/MySQL).",
-          "Tested usability and resolved layout and performance issues.",
-          "Designed campaigns contributing to 1M+ digital views.",
+          "Built and maintained organizational web pages using HTML, CSS, JavaScript, PHP, and MySQL.",
+          "Designed digital campaign materials reaching 1M+ views.",
         ],
-        tags: ["Web Dev", "Civic Tech", "Design"],
+        tags: ["Web Dev", "Graphic Design", "Civic Tech"],
         links: [
           {
             label: "GitHub Repo",
@@ -141,75 +154,76 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
     ],
   },
   {
-    id: "world-2",
+    id: "chapter-2",
     number: "02",
-    name: "THE LEARNING GROUND",
-    shortName: "Education",
-    subtitle: "Cavendish University Zambia — Foundations, security & credentials",
+    name: "THE FOUNDATION",
+    shortName: "Foundation",
+    label: "Cavendish University Zambia",
+    subtitle: "Computing, programming discipline, achievements & certifications",
     theme: "Education",
     intro:
-      "Formal computing study turned practical curiosity into structured engineering knowledge—spanning algorithms, artificial intelligence, enterprise networking, and security.",
-    cameraPos: [0, 5.4, 12.2],
-    cameraTarget: [0, 1.2, 0],
+      "At Cavendish University Zambia, formal study turned early curiosity into structured foundations across software engineering, AI, networking, and security.",
+    zOffset: -18,
+    cameraPos: [0, 5.4, -6.2],
+    cameraTarget: [0, 1.1, -18],
     palette: {
-      sky: "#E6E8EC",
-      fog: "#E6E8EC",
-      ground: "#D8DCE2",
-      accent: "#1D4ED8",
-      structure: "#272B33",
-      secondary: "#8C95A3",
+      sky: "#F1F3EE",
+      fog: "#E7EAE3",
+      ground: "#DFE3DA",
+      platform: "#FFFFFF",
+      structure: "#1F221F",
+      secondary: "#8D9289",
+      isDark: false,
     },
     nodes: [
       {
-        id: "w2-degree",
-        worldId: "world-2",
-        title: "Cavendish University · BSc Computing",
-        eyebrow: "Awarded Oct 2026",
-        position: [-3.1, 1.1, 0.4],
+        id: "c2-degree",
+        chapterId: "chapter-2",
+        title: "BSc in Computing (Merit)",
+        eyebrow: "Cavendish University · Oct 2026",
+        position: [-3.1, 1.05, -17.5],
         sculpture: "arch",
         summary:
-          "Bachelor of Science in Computing — Merit (GPA 3.8, subject to official transcript confirmation), ZAQA verified at NQF Level 7.",
+          "Completed a Bachelor of Science in Computing with Merit (GPA 3.8, subject to official transcript confirmation), ZAQA verified at NQF Level 7.",
         details: [
-          "Balanced full-time computing studies with real-world IT support and software builds.",
-          "Applied classroom theory directly to web, mining, and civic software projects.",
+          "Combined academic computing with real IT support and web development work.",
+          "Applied programming concepts directly to local software builds.",
         ],
-        tags: ["BSc Computing", "Merit", "NQF Level 7"],
-        links: [
-          { label: "Download CV", href: LINKS.cvUrl, external: true },
-        ],
+        tags: ["BSc Computing", "Merit", "GPA 3.8"],
+        links: [{ label: "Download CV", href: LINKS.cvUrl, external: true }],
       },
       {
-        id: "w2-coursework",
-        worldId: "world-2",
-        title: "Core Coursework & Foundations",
-        eyebrow: "Technical Rigor",
-        position: [0, 1.2, -1.2],
+        id: "c2-coursework",
+        chapterId: "chapter-2",
+        title: "Programming & Engineering Core",
+        eyebrow: "Academic Coursework",
+        position: [0, 1.15, -19.2],
         sculpture: "monolith",
         summary:
-          "Focused academic performance across engineering, AI, networking, and security fundamentals.",
+          "Strong foundation across core software engineering, artificial intelligence, enterprise networking, and security coursework.",
         details: [
           "Data Structures & Algorithms (A+).",
           "Artificial Intelligence (A).",
           "Network Security & Cryptology (A).",
           "Enterprise Networking (A).",
         ],
-        tags: ["DSA", "AI", "Network Security", "Networking"],
+        tags: ["DSA", "AI", "Networking", "Security"],
       },
       {
-        id: "w2-certs",
-        worldId: "world-2",
-        title: "ICTAZ & Industry Certifications",
-        eyebrow: "Verified Learning",
-        position: [3.1, 1.0, 0.4],
+        id: "c2-certifications",
+        chapterId: "chapter-2",
+        title: "ICTAZ & Professional Certifications",
+        eyebrow: "Verified Credentials",
+        position: [3.1, 1.0, -17.5],
         sculpture: "prism",
         summary:
-          "Licentiate Member of ICTAZ backed by focused industry certificates in software development, IT support, SOC security, and design.",
+          "Professional affiliation with ICTAZ alongside industry-focused certifications in software development, IT support, SOC security, and design.",
         details: [
-          "ICTAZ Licentiate Member (registered Nov 2026).",
+          "ICTAZ Licentiate Membership (Nov 2026).",
           "Amazon Junior Software Developer Certificate.",
           "Microsoft IT Support Specialist Professional Certificate (6 courses).",
           "Cisco Security Operations Center (SOC) Course Certificate.",
-          "Johns Hopkins University HTML, CSS & JavaScript Certificate.",
+          "Johns Hopkins HTML, CSS & JavaScript Certificate.",
           "Adobe Graphic Designer Professional Certificate.",
         ],
         tags: ["ICTAZ", "Amazon", "Microsoft", "Cisco", "Adobe"],
@@ -217,125 +231,147 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
     ],
   },
   {
-    id: "world-3",
+    id: "chapter-3",
     number: "03",
-    name: "THE PROFESSIONAL WORLD",
-    shortName: "Experience",
-    subtitle: "Four real environments across civic, innovation & enterprise IT",
-    theme: "Experience",
+    name: "THE PROFESSIONAL JOURNEY",
+    shortName: "Career",
+    label: "Entering the technology industry",
+    subtitle: "Four real roles across civic, innovation & enterprise IT",
+    theme: "Industry Experience",
     intro:
-      "Supporting real teams, live events, national digital platforms, and corporate networks built operational judgment alongside technical skill.",
-    cameraPos: [0, 5.8, 12.8],
-    cameraTarget: [0, 1.0, 0],
+      "Stepping into real teams meant learning reliability, user support, usability testing, networking, and security operations under daily constraints.",
+    zOffset: -36,
+    cameraPos: [0, 5.6, -23.6],
+    cameraTarget: [0, 1.05, -36],
     palette: {
-      sky: "#E3E6E8",
-      fog: "#E3E6E8",
-      ground: "#CFD5D9",
-      accent: "#0F766E",
-      structure: "#1F2933",
-      secondary: "#7B8794",
+      sky: "#1E1F1E",
+      fog: "#1E1F1E",
+      ground: "#171817",
+      platform: "#232523",
+      structure: "#E5E7E2",
+      secondary: "#6A6E6A",
+      isDark: true,
     },
     nodes: [
       {
-        id: "w3-lawbridge",
-        worldId: "world-3",
+        id: "c3-lawbridge",
+        chapterId: "chapter-3",
         title: "Law Bridge Zambia",
-        eyebrow: "May 2023 – Jan 2024 · Volunteer",
-        position: [-4.0, 0.85, 0.9],
+        eyebrow: "May 2023 – Jan 2024",
+        organization: "Law Bridge Zambia",
+        role: "Web Developer & Graphic Designer (Volunteer)",
+        dates: "May 2023 – Jan 2024",
+        position: [-4.0, 0.85, -35.0],
         sculpture: "monolith",
         summary:
-          "Web Developer & Graphic Designer modernizing public web content and digital communications.",
+          "Built and maintained web pages, ran usability checks, and designed digital communications.",
         details: [
-          "Built and maintained web pages customized from team requirements.",
-          "Tested functionality, usability, display, and performance.",
-          "Created digital materials supporting 1M+ campaign views.",
+          "Gathered team requirements and customized layouts.",
+          "Tested web pages and corrected display and performance errors.",
+          "Produced graphics supporting public legal-literacy campaigns.",
         ],
-        tags: ["Web Dev", "Graphic Design", "Usability"],
+        tags: ["Volunteer", "Web Dev", "Design"],
       },
       {
-        id: "w3-unyouth",
-        worldId: "world-3",
-        title: "UN Youth Chapter Cavendish",
-        eyebrow: "Mar 2024 – Apr 2025 · Part-Time",
-        position: [-1.4, 1.0, -0.9],
+        id: "c3-unyouth",
+        chapterId: "chapter-3",
+        title: "UN Youth Chapter, Cavendish",
+        eyebrow: "Mar 2024 – Apr 2025",
+        organization: "United Nations Youth Chapter, Cavendish University",
+        role: "Technical Support Officer (Part-Time)",
+        dates: "Mar 2024 – Apr 2025",
+        position: [-1.35, 1.0, -37.0],
         sculpture: "beacon",
         summary:
-          "Technical Support Officer managing communication software, networking, projectors, and live event AV.",
+          "Installed communication software and supported networking, projectors, and AV for events.",
         details: [
-          "Installed and tested communication tools for team operations.",
-          "Troubleshot networking, projectors, and audiovisual gear during events.",
+          "Installed and tested internal communication tools.",
+          "Resolved live networking and audiovisual faults during events and meetings.",
         ],
-        tags: ["AV Systems", "Networking", "Event Support"],
+        tags: ["Part-Time", "AV Systems", "Networking"],
       },
       {
-        id: "w3-impacthub",
-        worldId: "world-3",
-        title: "Impact Hub Lusaka (LMS & ASM System)",
+        id: "c3-impacthub",
+        chapterId: "chapter-3",
+        title: "Impact Hub Lusaka",
         eyebrow: "May 2025 – Apr 2026",
-        position: [1.4, 1.15, -0.9],
+        organization: "Impact Hub Lusaka",
+        role: "IT & Communications Officer · ASM Digital System Usability Tester",
+        dates: "May 2025 – Apr 2026",
+        position: [1.35, 1.15, -37.0],
         sculpture: "cluster",
         summary:
-          "Two roles: IT & Communications Officer (LMS for 500+ users) and Program Support & Usability Tester on the ASM Digital System with UNDP & Ministry of Mines.",
+          "Supported an internal LMS (May 2025 – Jan 2026) and tested the ASM Digital System with UNDP & Ministry of Mines (Feb – Apr 2026).",
         details: [
-          "Contributed to design, deployment, testing, and documentation of an internal LMS.",
-          "Tested ASM Digital System usability and logged defects for reliability.",
-          "Guided stakeholder onboarding and local infrastructure setup.",
+          "Contributed to design, deployment, testing, and documentation of the internal LMS.",
+          "Maintained ICT equipment and provided daily end-user desktop support.",
+          "Tested ASM Digital System usability, logged defects, and supported stakeholder onboarding.",
         ],
-        tags: ["LMS", "UNDP", "Usability QA", "Onboarding"],
+        tags: ["LMS", "UNDP", "Usability Testing"],
       },
       {
-        id: "w3-quest",
-        worldId: "world-3",
+        id: "c3-quest",
+        chapterId: "chapter-3",
         title: "Quest Financial Services",
-        eyebrow: "Jun 2026 – Nov 2026 · IT Assistant",
-        position: [4.0, 1.35, 0.9],
+        eyebrow: "Jun 2026 – Nov 2026",
+        organization: "Quest Financial Services",
+        role: "IT Assistant",
+        dates: "Jun 2026 – Nov 2026",
+        position: [4.0, 1.35, -35.0],
         sculpture: "tower",
         summary:
-          "Tier 1–2 enterprise ICT support spanning networking, patching, user access controls, backups, and workstation deployment.",
+          "Tier 1–2 enterprise ICT support across hardware, networking, patching, access controls, and backups.",
         details: [
-          "Resolved hardware, software, printer, and peripheral faults across departments.",
-          "Supported LAN/WAN, Wi-Fi, firewall, and connectivity troubleshooting.",
-          "Assisted with patching, virus scanning, access permissions, backups, DR, and software testing.",
+          "Diagnosed and resolved hardware, software, printer, and peripheral faults.",
+          "Troubleshot LAN/WAN, Wi-Fi, firewall, and workstation connectivity issues.",
+          "Supported patching, virus scanning, user permissions, backups, DR, and software testing.",
         ],
-        tags: ["Tier 1–2 IT", "Networking", "Security", "Backups"],
+        tags: ["Tier 1–2 IT", "Networking", "Security Ops"],
       },
     ],
   },
   {
-    id: "world-4",
+    id: "chapter-4",
     number: "04",
-    name: "THE INNOVATION LAB",
-    shortName: "Building",
-    subtitle: "Six shipped tools, prototypes & hackathon engineering builds",
-    theme: "Building",
+    name: "THE BUILDER",
+    shortName: "Builder",
+    label: "Turning ideas into solutions",
+    subtitle: "Selected software builds, data tools & innovation prototypes",
+    theme: "Projects & Innovation",
     intro:
-      "Where learning turns into working code—local-first tools for tax filing, mining exploration, offline safety inspections, CSV data quality, and telecom monitoring.",
-    cameraPos: [0, 6.2, 13.6],
-    cameraTarget: [0, 0.9, 0],
+      "Turning operational understanding into working software—each display represents a verified build or hackathon prototype solving a specific bottleneck.",
+    zOffset: -54,
+    cameraPos: [0, 6.0, -40.8],
+    cameraTarget: [0, 1.0, -54],
     palette: {
-      sky: "#141619",
-      fog: "#141619",
-      ground: "#1C1F24",
-      accent: "#D97706",
-      structure: "#E4E4E7",
-      secondary: "#52525B",
+      sky: "#141414",
+      fog: "#141414",
+      ground: "#111111",
+      platform: "#1B1B1B",
+      structure: "#F8F9F6",
+      secondary: "#525252",
+      isDark: true,
     },
     nodes: [
       {
-        id: "w4-zra",
-        worldId: "world-4",
+        id: "c4-zra",
+        chapterId: "chapter-4",
         title: "Smart Invoice & Tax Validator",
-        eyebrow: "ZRA-SMARTX · Live Tool",
-        position: [-3.9, 0.9, -1.6],
+        eyebrow: "ZRA-SMARTX · Live App",
+        position: [-3.9, 0.9, -55.4],
         sculpture: "monolith",
         summary:
-          "Validates XML, JSON, and CSV invoice bundles for TPIN, date, and VAT errors prior to ZRA submission with side-by-side deterministic fixes.",
+          "Local-first pre-submission validator for Zambia Revenue Authority XML, JSON, and CSV invoice files.",
+        problemSolved:
+          "SMEs encounter frequent filing rejections from minor TPIN, date, and VAT formatting errors paired with unclear error messages.",
+        contribution:
+          "Built the browser validation UI, file parsers, deterministic auto-fix preview with accept/reject controls, and automated tests.",
+        technologies: ["React", "TypeScript", "Automated Tests"],
         details: [
-          "Runs locally in the browser with accept/reject fix controls.",
-          "Covered by automated tests.",
+          "Runs completely in the browser with side-by-side correction review.",
+          "Verifies TPIN, date, and VAT rules before submission.",
         ],
-        tags: ["React", "TypeScript", "Automated Tests"],
-        previewSrc: "/projects/zra-smartx.svg",
+        tags: ["React", "TypeScript", "Tax Tech"],
         links: [
           {
             label: "Live App",
@@ -350,20 +386,24 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
         ],
       },
       {
-        id: "w4-drillhole",
-        worldId: "world-4",
+        id: "c4-drillhole",
+        chapterId: "chapter-4",
         title: "Drillhole Explorer",
-        eyebrow: "Mining & Data · Live Tool",
-        position: [-1.3, 1.0, -2.5],
+        eyebrow: "Mining & Data · Live App",
+        position: [-1.3, 1.0, -56.4],
         sculpture: "disc",
         summary:
-          "Validates collar, survey, and assay CSVs, computes borehole paths via minimum curvature, and draws plan/section SVG views.",
+          "Validates exploration drill-hole CSVs, calculates minimum-curvature paths, and plots plan/section SVG views.",
+        problemSolved:
+          "Typing mistakes across collar, survey, and assay tables can misplace copper intercepts underground.",
+        contribution:
+          "Implemented local CSV parsing (preserving blank grades as missing), trajectory math, intercept listing, and SVG visualizations.",
+        technologies: ["JavaScript", "SVG", "Minimum Curvature"],
         details: [
-          "Blank assay grades stay strictly missing—never coerced to zero.",
-          "Zero server upload: runs 100% inside the browser.",
+          "Flags overlaps, sampling gaps, invalid angles/grades, and orphan IDs.",
+          "Zero server upload—files stay on the user's device.",
         ],
-        tags: ["JavaScript", "SVG", "Minimum Curvature"],
-        previewSrc: "/projects/drillhole-explorer.svg",
+        tags: ["JavaScript", "SVG", "Mining Data"],
         links: [
           {
             label: "Live App",
@@ -378,20 +418,24 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
         ],
       },
       {
-        id: "w4-asm",
-        worldId: "world-4",
+        id: "c4-asm",
+        chapterId: "chapter-4",
         title: "ASM Safety Register",
-        eyebrow: "Offline-First PWA · Live",
-        position: [1.3, 1.0, -2.5],
+        eyebrow: "Offline PWA · Live App",
+        position: [1.3, 1.0, -56.4],
         sculpture: "beacon",
         summary:
-          "Offline safety inspection app for small-scale mining sites with weighted scoring and 3 hard-stop critical hazards.",
+          "Offline-first safety inspection tool for artisanal and small-scale mining sites with urgent risk scoring.",
+        problemSolved:
+          "Online-only apps fail at remote mining sites with weak or zero phone signal.",
+        contribution:
+          "Built the service worker offline cache, 9-check weighted scoring engine with 3 critical hard-stop hazards, and CSV export.",
+        technologies: ["JavaScript", "Service Worker", "Offline PWA"],
         details: [
-          "Works without signal via sw.js service worker.",
-          "Sorts sites by urgency and exports to CSV.",
+          "Failing ground support, fresh air, or no child labour triggers Stop work immediately.",
+          "Sorts sites by urgency for revisit prioritization.",
         ],
-        tags: ["JavaScript", "Service Worker", "Offline PWA"],
-        previewSrc: "/projects/asm-safety.svg",
+        tags: ["Offline PWA", "Safety", "Mining"],
         links: [
           {
             label: "Live App",
@@ -406,20 +450,24 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
         ],
       },
       {
-        id: "w4-dqapi",
-        worldId: "world-4",
+        id: "c4-dqapi",
+        chapterId: "chapter-4",
         title: "Data Quality API",
         eyebrow: "Python & FastAPI · Live",
-        position: [3.9, 0.9, -1.6],
+        position: [3.9, 0.9, -55.4],
         sculpture: "prism",
         summary:
-          "CSV profiling service finding missing tokens, duplicates, malformed rows, type mismatches, casing drift, and median-based outliers.",
+          "CSV profiling service finding missing values, duplicates, wrong types, casing drift, and median-based outliers.",
+        problemSolved:
+          "Reports and AI models degrade silently when bad rows, duplicate records, or inconsistent tokens slip into CSV datasets.",
+        contribution:
+          "Engineered the decoupled pure-stdlib Python profiler, FastAPI layer, streaming 2 MB upload guard, and browser interface.",
+        technologies: ["Python", "FastAPI", "REST API"],
         details: [
-          "Pure Python stdlib profiler decoupled from FastAPI.",
-          "Streaming 2 MB upload limit guards server memory.",
+          "Uses median-based outliers so extreme values cannot skew the mean.",
+          "Includes interactive OpenAPI documentation at /docs.",
         ],
-        tags: ["Python", "FastAPI", "REST API"],
-        previewSrc: "/projects/data-quality.svg",
+        tags: ["Python", "FastAPI", "Data Quality"],
         links: [
           {
             label: "Live App",
@@ -434,20 +482,24 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
         ],
       },
       {
-        id: "w4-infratower",
-        worldId: "world-4",
+        id: "c4-infratower",
+        chapterId: "chapter-4",
         title: "Smart Tower Monitoring Platform",
         eyebrow: "INFRATEL & UNZA iHub Hackathon",
-        position: [-2.1, 1.25, 1.7],
+        position: [-2.1, 1.2, -52.3],
         sculpture: "mast",
         summary:
-          "Single-pane NOC dashboard uniting live tower alerts, mapping, RBAC, SLA visibility, and a Python anomaly-detection service.",
+          "Single-pane NOC dashboard uniting live tower alerts, mapping, RBAC, and Python anomaly flags.",
+        problemSolved:
+          "Disconnected monitoring tools flood telecom operators with alerts lacking SLA or priority context.",
+        contribution:
+          "Shaped the NOC interface, role-based access layout, mapping structure, and anomaly-flagging integration concept.",
+        technologies: ["React", "Node.js", "PostgreSQL", "Python"],
         details: [
-          "Flags fuel theft and equipment wear patterns.",
-          "Designed to reduce operator alert fatigue.",
+          "Designed to flag fuel theft and equipment wear patterns.",
+          "Built for the INFRATEL and UNZA iHub Hackathon.",
         ],
-        tags: ["React", "Node.js", "PostgreSQL", "Python"],
-        previewSrc: "/projects/infratower.svg",
+        tags: ["React", "Node.js", "Python"],
         links: [
           {
             label: "GitHub Repo",
@@ -457,20 +509,25 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
         ],
       },
       {
-        id: "w4-campus-agri",
-        worldId: "world-4",
+        id: "c4-campus-agri",
+        chapterId: "chapter-4",
         title: "Campus Eats, AmaniYield & ECO-Sentinel",
         eyebrow: "Web Apps & Innovation",
-        position: [2.1, 1.0, 1.7],
+        position: [2.1, 1.0, -52.3],
         sculpture: "cluster",
         summary:
-          "Multi-role campus ordering (Campus Eats), climate-resilient AgriTech (AmaniYield), conservation software (ECO-Sentinel, PachiPanda Top 50), and BongoHive Green Code build.",
+          "Additional builds spanning campus logistics, climate-resilient AgriTech, and conservation software.",
+        problemSolved:
+          "Fragmented campus food handoffs, low-data rural market visibility, and accessible conservation reporting.",
+        contribution:
+          "Built role-separated Campus Eats dashboards, AmaniYield low-data prototype, ECO-Sentinel (Top 50 Innovator), and BongoHive Green Code build.",
+        technologies: ["React", "TypeScript", "Supabase", "AgriTech"],
         details: [
-          "Campus Eats: separate buyer, vendor, and runner dashboards.",
-          "AmaniYield: low-bandwidth AI yield & market-access concept.",
-          "ECO-Sentinel: Top 50 Innovator in Zambia.",
+          "Campus Eats: buyer, vendor, and runner order tracking.",
+          "AmaniYield: climate resilience and fair pricing concept.",
+          "ECO-Sentinel: PachiPanda Challenge Top 50 Innovator in Zambia.",
         ],
-        tags: ["React", "Supabase", "AgriTech", "EcoTech"],
+        tags: ["Campus Eats", "AmaniYield", "ECO-Sentinel"],
         links: [
           {
             label: "AmaniYield Live",
@@ -487,83 +544,86 @@ export const JOURNEY_WORLDS: JourneyWorld[] = [
     ],
   },
   {
-    id: "world-5",
+    id: "chapter-5",
     number: "05",
     name: "THE FUTURE",
-    shortName: "Vision",
+    shortName: "Future",
+    label: "Building technology for Africa",
     subtitle: "THE JOURNEY IS STILL BEING WRITTEN.",
-    theme: "Vision",
+    theme: "Future Direction",
     intro:
-      "A look ahead at the skills, products, and ambitions currently in motion—distinct from completed work, grounded in continuous learning and African innovation.",
-    cameraPos: [0, 6.0, 14.0],
-    cameraTarget: [0, 1.6, -1.0],
+      "The road ahead focuses on deepening engineering skill and shipping reliable products. These are active ambitions and areas of growth—not completed claims.",
+    zOffset: -72,
+    cameraPos: [0, 5.8, -58.2],
+    cameraTarget: [0, 1.4, -72.8],
     palette: {
-      sky: "#0E1117",
-      fog: "#161B26",
-      ground: "#151922",
-      accent: "#E07A5F",
-      structure: "#2D3648",
-      secondary: "#94A3B8",
+      sky: "#111111",
+      fog: "#111111",
+      ground: "#0E0E0E",
+      platform: "#181818",
+      structure: "#2C2C2C",
+      secondary: "#737373",
+      isDark: true,
     },
     nodes: [
       {
-        id: "w5-mobile-products",
-        worldId: "world-5",
-        title: "Mobile Apps & Software Products",
-        eyebrow: "Direction · In Progress",
-        position: [-3.4, 1.25, 0.5],
+        id: "c5-ai-mobile",
+        chapterId: "chapter-5",
+        title: "AI Engineering & Mobile App Development",
+        eyebrow: "Future Direction",
+        position: [-3.4, 1.2, -71.5],
         sculpture: "tower",
-        statusNote: "Vision & Ongoing Learning",
+        statusNote: "Ambition & Area of Development",
         summary:
-          "Growing from browser-based tools into cross-platform mobile applications and dependable software products designed for real connectivity conditions.",
+          "Growing from foundational AI coursework and web apps into applied AI engineering and cross-platform mobile development.",
         details: [
-          "Building deeper fluency in mobile UX and offline-first sync.",
-          "Shipping focused software products that solve specific local workflows.",
+          "Focus on lightweight, offline-resilient mobile experiences suited to African connectivity.",
+          "Deepening practical data and applied AI engineering workflows.",
         ],
-        tags: ["Mobile Dev", "Product Engineering", "Offline-First"],
+        tags: ["AI Engineering", "Mobile Development", "Offline-First"],
       },
       {
-        id: "w5-ai-security",
-        worldId: "world-5",
-        title: "Applied AI & Cybersecurity Engineering",
-        eyebrow: "Direction · In Progress",
-        position: [0, 1.6, -1.6],
+        id: "c5-security-products",
+        chapterId: "chapter-5",
+        title: "Cybersecurity & Software Products",
+        eyebrow: "Future Direction",
+        position: [0, 1.5, -73.4],
         sculpture: "beacon",
-        statusNote: "Vision & Ongoing Learning",
+        statusNote: "Ambition & Area of Development",
         summary:
-          "Combining data-reliability discipline, applied AI engineering, and practical security operations to build software that is both intelligent and trustworthy.",
+          "Combining secure infrastructure habits with product engineering to create trustworthy, maintainable software products.",
         details: [
-          "Advancing from foundational AI coursework toward practical production ML pipelines.",
-          "Deepening hands-on cybersecurity, access control, and telemetry monitoring.",
+          "Advancing practical security operations, access control, and software testing.",
+          "Moving prototypes toward dependable, user-tested products.",
         ],
-        tags: ["AI Engineering", "Cybersecurity", "Data Quality"],
+        tags: ["Cybersecurity", "Software Products", "Reliability"],
       },
       {
-        id: "w5-africa-impact",
-        worldId: "world-5",
-        title: "Digital Entrepreneurship for Africa",
-        eyebrow: "Long-Term Ambition",
-        position: [3.4, 1.25, 0.5],
+        id: "c5-entrepreneurship",
+        chapterId: "chapter-5",
+        title: "Digital Entrepreneurship & African Tech Innovation",
+        eyebrow: "Long-Term Vision",
+        position: [3.4, 1.2, -71.5],
         sculpture: "arch",
-        statusNote: "Vision & Ongoing Learning",
+        statusNote: "Ambition & Area of Development",
         summary:
-          "Contributing to resilient technology ecosystems across Zambia and Africa—across mining, agriculture, SME compliance, and education.",
+          "Contributing to practical, homegrown technology across Zambia and Africa—spanning mining, agriculture, SME compliance, and education.",
         details: [
           "Open to graduate engineering roles, collaborations, and early-stage ventures.",
-          "Focused on practical technology with measurable usefulness.",
+          "Grounded in continuous learning and measurable usefulness.",
         ],
-        tags: ["Entrepreneurship", "Africa Tech", "Impact"],
+        tags: ["Entrepreneurship", "Africa Tech", "Innovation"],
         links: [
-          { label: "Download CV", href: LINKS.cvUrl, external: true },
-          { label: "Explore Projects", href: "/#work" },
-          { label: "Contact Me", href: "/#contact" },
+          { label: "Explore My Work", href: "/#work" },
+          { label: "Download My CV", href: LINKS.cvUrl, external: true },
+          { label: "Let's Connect", href: "/#contact" },
         ],
       },
     ],
   },
 ];
 
-export const TOTAL_JOURNEY_NODES = JOURNEY_WORLDS.reduce(
-  (sum, world) => sum + world.nodes.length,
+export const TOTAL_JOURNEY_NODES = JOURNEY_CHAPTERS.reduce(
+  (sum, chapter) => sum + chapter.nodes.length,
   0
 );

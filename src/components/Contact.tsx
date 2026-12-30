@@ -332,7 +332,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex h-10 w-full items-center justify-center rounded-md bg-fg px-5 text-[13px] font-medium text-bg transition-opacity duration-150 hover:opacity-85 disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-10 w-full items-center justify-center rounded-md border border-accent bg-accent px-5 text-[13px] font-semibold text-accent-fg transition-all duration-150 hover:brightness-95 disabled:opacity-50 cursor-pointer"
               >
                 {loading ? "Sending..." : "Send Message"}
               </button>
