@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { DesignWork } from "@/data/portfolio";
 
 interface DesignLightboxProps {
@@ -58,7 +58,7 @@ export default function DesignLightbox({
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
-      className="fixed inset-0 z-50 flex flex-col bg-bg/97 dark:bg-[#09090B]/98"
+      className="animate-fade-in fixed inset-0 z-50 flex flex-col bg-bg/97 dark:bg-[#09090B]/98"
     >
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
@@ -102,7 +102,10 @@ export default function DesignLightbox({
           <ChevronLeft size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
 
-        <figure className="flex max-h-full max-w-full items-center justify-center">
+        <figure
+          key={activeWork.id}
+          className="animate-fade-in flex max-h-full max-w-full items-center justify-center"
+        >
           <Image
             src={activeWork.imageSrc}
             alt={activeWork.alt}
@@ -124,14 +127,28 @@ export default function DesignLightbox({
       </div>
 
       <div className="shrink-0 border-t border-border bg-bg px-4 py-4 sm:px-6">
-        <div className="mx-auto flex max-w-[1120px] flex-col justify-between gap-2 sm:flex-row sm:items-center sm:gap-6">
-          <p className="max-w-[68ch] text-[13px] leading-relaxed text-fg-muted">
+        <div className="mx-auto flex max-w-[1120px] flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <p className="max-w-[62ch] text-[13px] leading-relaxed text-fg-muted">
             {activeWork.description}
           </p>
           <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-fg-subtle tabular-nums">
             <span>{activeWork.deliverable}</span>
             <span>{activeWork.aspectLabel}</span>
             <span>{activeWork.year}</span>
+            <a
+              href={activeWork.behanceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-0.5 text-fg transition-opacity duration-150 hover:opacity-75"
+            >
+              <span>View on Behance</span>
+              <ArrowUpRight
+                size={12}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
           </div>
         </div>
       </div>

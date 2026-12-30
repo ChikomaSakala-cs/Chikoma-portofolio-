@@ -1,3 +1,10 @@
+export const LINKS = {
+  github: "https://github.com/Chikothe3rd",
+  behance: "https://www.behance.net/zambianscout",
+  linkedin: "https://zm.linkedin.com/in/chikoma-sakala-8ab64429b",
+  website: "https://chikoma-portfolio.vercel.app",
+} as const;
+
 export const PROFILE = {
   name: "Chikoma Sakala",
   brand: "CHIKOMA.",
@@ -9,9 +16,10 @@ export const PROFILE = {
   email: "sakalajrchikoma@gmail.com",
   phone: "+260 974 039 280",
   phoneHref: "tel:+260974039280",
-  github: "https://github.com/ChikomaSakala",
-  linkedin: "https://zm.linkedin.com/in/chikoma-sakala-8ab64429b",
-  website: "https://chikoma-portfolio.vercel.app",
+  github: LINKS.github,
+  behance: LINKS.behance,
+  linkedin: LINKS.linkedin,
+  website: LINKS.website,
   summary:
     "Building reliable software, AI-assisted workflows, enterprise IT infrastructure, and clear visual systems. ICTAZ Licentiate Member focused on practical execution across engineering, operations, and design.",
 } as const;
@@ -50,34 +58,61 @@ export interface CaseStudy {
   impact: string;
   metrics: MetricItem[];
   tech: string[];
+  githubUrl: string;
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "bwino-health",
+    id: "eco-sentinel",
     index: "01",
-    title: "Bwino Health Ecosystem",
+    title: "ECO-Sentinel",
     category: "Software & AI",
-    role: "Product Architect",
-    status: "Architecture & Prototype",
-    year: "2025",
+    role: "Builder · PachiPanda Challenge",
+    status: "Top 50 Innovator",
+    year: "2026",
     summary:
-      "Unified digital touchpoint connecting AI-assisted diagnostics, remote patient monitoring, and partner pharmacies across Zambia.",
+      "Conservation technology software built for the PachiPanda Challenge to support environmental monitoring and response.",
     problem:
-      "Traditional healthcare delivery in Zambia suffers from fragmentation. Patients lack a unified digital touchpoint for diagnostics and medication, leading to delayed triage, disconnected pharmacy stock visibility, and gaps in follow-up monitoring.",
+      "Local conservation teams need practical, accessible software tools to capture and act on environmental signals without relying on complex legacy platforms.",
     architecture:
-      "Designed as a modular Next.js application unifying patient triage, AI diagnostic workflows, and pharmacy fulfillment coordination. Separates clinical intake, AI inference pipelines, and partner pharmacy routing behind strict access controls and healthcare data confidentiality standards.",
+      "Structured as a lightweight web and data workflow focused on straightforward field reporting, clear data capture, and actionable status tracking.",
     impact:
-      "Streamlined medication access across 50+ partner pharmacies and provided 24/7 remote patient monitoring via AI diagnostics.",
+      "Recognized among the Top 50 Innovators in Zambia in the PachiPanda Challenge.",
     metrics: [
-      { value: "50+", label: "Partner Pharmacies" },
-      { value: "24/7", label: "AI Monitoring" },
+      { value: "Top 50", label: "Zambia Innovator" },
+      { value: "Agri & Eco", label: "Conservation Tech" },
     ],
-    tech: ["Next.js", "AI Diagnostics", "Product Strategy", "Healthcare Ops"],
+    tech: ["Software", "Conservation Tech", "Data Systems", "Web App"],
+    // Replace with the specific ECO-Sentinel repository URL
+    githubUrl: LINKS.github,
+  },
+  {
+    id: "agri-extension",
+    index: "02",
+    title: "Agri-Extension Platform",
+    category: "Software & AI",
+    role: "Developer · Green Code Hackathon",
+    status: "BongoHive Build",
+    year: "2026",
+    summary:
+      "Digital tool built at BongoHive's Green Code Hackathon to strengthen the daily work of agricultural extension officers in Zambia.",
+    problem:
+      "Agricultural extension officers coordinate across dispersed farming communities where fragmented record-keeping slows down guidance and follow-up.",
+    architecture:
+      "Built with React, Node.js, and structured database storage to organize farmer outreach records and simplify field-level decision support.",
+    impact:
+      "Delivered a working hackathon prototype aimed at streamlining agricultural advisory workflows across Zambia.",
+    metrics: [
+      { value: "AgriTech", label: "Field Ops" },
+      { value: "Zambia", label: "Extension Officers" },
+    ],
+    tech: ["React", "Node.js", "AgriTech", "Database Systems"],
+    // Replace with the specific Agri-Extension Platform repository URL
+    githubUrl: LINKS.github,
   },
   {
     id: "enterprise-lms",
-    index: "02",
+    index: "03",
     title: "Enterprise LMS Strategy",
     category: "IT Systems",
     role: "Lead Developer · Impact Hub Lusaka",
@@ -88,7 +123,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       "Impact Hub Lusaka required a high-performance internal platform to manage cross-disciplinary training programs without manual overhead across facilitators, cohorts, and administrative reporting.",
     architecture:
-      "Engineered a full-stack LMS aligned with Impact Hub Lusaka's enterprise M365 and Windows/Linux environment. Combines structured cohort administration, role-based learner access, automated progress tracking, reporting analytics, and practical technical documentation for end-user onboarding.",
+      "Engineered a full-stack LMS aligned with Impact Hub Lusaka's enterprise M365 and Windows/Linux environment, paired with clear documentation and user onboarding.",
     impact:
       "Automated student progress tracking for 500+ users, reducing administrative workflow by 60%.",
     metrics: [
@@ -96,10 +131,36 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "60%", label: "Admin Reduction" },
     ],
     tech: ["Full-Stack", "User Architecture", "Analytics", "Enterprise UX"],
+    // Replace with the specific Enterprise LMS repository URL
+    githubUrl: LINKS.github,
+  },
+  {
+    id: "bwino-health",
+    index: "04",
+    title: "Bwino Health Ecosystem",
+    category: "Software & AI",
+    role: "Product Architect",
+    status: "Architecture & Prototype",
+    year: "2025",
+    summary:
+      "Unified digital touchpoint connecting AI-assisted diagnostics, remote patient monitoring, and partner pharmacies across Zambia.",
+    problem:
+      "Traditional healthcare delivery in Zambia suffers from fragmentation. Patients lack a unified digital touchpoint for diagnostics and medication.",
+    architecture:
+      "Designed as a modular Next.js application unifying patient triage, AI diagnostic workflows, and pharmacy fulfillment behind access controls and data confidentiality standards.",
+    impact:
+      "Streamlined medication access across 50+ partner pharmacies and provided 24/7 remote patient monitoring via AI diagnostics.",
+    metrics: [
+      { value: "50+", label: "Partner Pharmacies" },
+      { value: "24/7", label: "AI Monitoring" },
+    ],
+    tech: ["Next.js", "AI Diagnostics", "Product Strategy", "Healthcare Ops"],
+    // Replace with the specific Bwino Health repository URL
+    githubUrl: LINKS.github,
   },
   {
     id: "cleanlink-zambia",
-    index: "03",
+    index: "05",
     title: "Cleanlink Zambia",
     category: "Software & AI",
     role: "Tech Mentor · Technovation Girls",
@@ -108,9 +169,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       "Data-driven environmental waste management initiative mentored under Technovation Girls to global finalist recognition.",
     problem:
-      "Empowering young women in tech while solving a critical environmental challenge through data-driven waste management in underserved urban communities.",
+      "Empowering young women in tech while solving a critical environmental challenge through data-driven waste management in underserved communities.",
     architecture:
-      "Mentored product architecture from field discovery through mobile application design, structured waste-collection reporting flows, geospatial prioritization logic, and technical pitch validation under Technovation Girls.",
+      "Mentored product architecture from discovery through mobile design, structured waste-collection reporting flows, and technical pitch validation.",
     impact:
       "Global finalist project that proved the intersection of youth mentorship and scalable environmental technology.",
     metrics: [
@@ -118,6 +179,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       { value: "Mobile", label: "Waste Data Flow" },
     ],
     tech: ["Social Impact", "Mobile Strategy", "Mentorship", "Environment Tech"],
+    // Replace with the specific Cleanlink Zambia repository URL
+    githubUrl: LINKS.github,
   },
 ];
 
@@ -135,6 +198,7 @@ export interface DesignWork {
   imageSrc: string;
   alt: string;
   description: string;
+  behanceUrl: string;
 }
 
 export const DESIGN_WORKS: DesignWork[] = [
@@ -153,6 +217,8 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Swiss editorial poster specimen for Law Bridge Zambia Civic Legal Literacy Campaign",
     description:
       "Visual direction and editorial card series translating legal concepts into plain-language digital content that contributed to 1M+ campaign reach.",
+    // Replace with the specific Behance project URL
+    behanceUrl: LINKS.behance,
   },
   {
     id: "law-bridge-web-guides",
@@ -169,6 +235,8 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Editorial browser layout and technical guide specimen for Law Bridge Zambia website",
     description:
       "Grid architecture and page templates for the organizational HTML/CSS/JS website alongside structured digital guides authored for public access.",
+    // Replace with the specific Behance project URL
+    behanceUrl: LINKS.behance,
   },
   {
     id: "zion-visuals-identity",
@@ -185,6 +253,8 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Geometric monogram construction grid and typography specimen for Zion Visuals",
     description:
       "Identity construction grid, clearspace ratios, monochrome palette rules, and typographic guidelines delivered for small businesses under Zion Visuals.",
+    // Replace with the specific Behance project URL
+    behanceUrl: LINKS.behance,
   },
   {
     id: "zion-visuals-collateral",
@@ -201,6 +271,8 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Stationery, business card, and digital masthead collateral suite for Zion Visuals",
     description:
       "Cohesive business stationery, presentation systems, and digital mastheads pairing visual consistency with ongoing client system maintenance.",
+    // Replace with the specific Behance project URL
+    behanceUrl: LINKS.behance,
   },
 ];
 
@@ -214,31 +286,41 @@ export interface CredentialItem {
 export const CREDENTIALS: CredentialItem[] = [
   {
     institution: "Cavendish University Zambia",
-    title: "BSc Computer Science",
+    title: "BSc in Computing (Merit)",
     type: "Academic Degree",
-    detail:
-      "Merit · GPA 3.8 · Data Structures & Algorithms, Artificial Intelligence, Network Security, Enterprise Networking.",
-  },
-  {
-    institution: "Johns Hopkins University",
-    title: "Healthcare IT Support",
-    type: "Specialization",
-    detail:
-      "Clinical IT operations, health data confidentiality, and structured systems support.",
+    detail: "GPA 3.8 · Oct 2026 · ZAQA Verified (NQF Level 7)",
   },
   {
     institution: "ICTAZ",
     title: "Licentiate Member",
     type: "Professional Body",
     detail:
-      "Information and Communications Technology Association of Zambia · No. LI003717.",
+      "Information and Communications Technology Association of Zambia · No. LI003717",
   },
   {
     institution: "Microsoft",
     title: "IT Support Specialist",
     type: "Professional Certificate",
     detail:
-      "Enterprise desktop and network troubleshooting, Active Directory, backup, and endpoint security.",
+      "Secure networking, data backup, cybersecurity, and enterprise troubleshooting",
+  },
+  {
+    institution: "Cisco",
+    title: "Security Operations Center (SOC)",
+    type: "Course Certificate",
+    detail: "Threat monitoring, incident triage, and security operations fundamentals",
+  },
+  {
+    institution: "Johns Hopkins University",
+    title: "Web Development (HTML, CSS & JS)",
+    type: "Course Certificate",
+    detail: "Responsive front-end architecture and interactive web applications",
+  },
+  {
+    institution: "Adobe",
+    title: "Graphic Designer",
+    type: "Professional Certificate",
+    detail: "Visual identity, layout systems, and digital communication design",
   },
 ];
 
@@ -274,39 +356,39 @@ export const SKILL_GROUPS: SkillGroup[] = [
     index: "01",
     title: "Software & AI",
     skills: [
-      "Next.js",
       "React",
+      "Next.js",
+      "Vue.js",
+      "Node.js",
       "TypeScript",
-      "Python / Bash Automation",
-      "HTML5 / CSS3 / JavaScript",
-      "PHP / MySQL",
-      "Prisma",
-      "AI Diagnostics",
-      "System Architecture",
+      "HTML / CSS / JS",
+      "Python / Bash",
+      "AI & Data Systems",
+      "Usability Testing",
     ],
   },
   {
     index: "02",
     title: "IT Infrastructure",
     skills: [
-      "Windows / Linux Admin",
-      "Networking (TCP/IP)",
+      "Windows / Linux / macOS",
+      "LAN / WAN & Wi-Fi",
+      "Firewall & Connectivity",
+      "Workstation Deployment",
       "Hardware Diagnostics",
-      "LAN Troubleshooting",
       "Active Directory",
-      "Virtualization",
     ],
   },
   {
     index: "03",
-    title: "Security & Governance",
+    title: "Security & Ops",
     skills: [
-      "Cybersecurity Awareness",
-      "Endpoint Security",
-      "Data Confidentiality",
-      "ICT Standards",
-      "ITIL / ITSM Practices",
-      "Asset Management",
+      "User Access Controls",
+      "Patching & Virus Scanning",
+      "Backup & Disaster Recovery",
+      "SOC Fundamentals",
+      "ICT Standards (ICTAZ)",
+      "Technical Documentation",
     ],
   },
   {
@@ -314,11 +396,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: "Design & Content",
     skills: [
       "Graphic Design",
-      "UI/UX Design",
+      "Brand Identity",
+      "UI / UX Prototyping",
+      "Adobe Photoshop",
+      "Canva Pro",
       "Figma",
-      "Adobe Creative Cloud",
-      "Digital Marketing",
-      "Content Creation (Viral Strategy)",
+      "Digital Communications",
     ],
   },
 ];
@@ -333,27 +416,43 @@ export interface ExperienceItem {
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    period: "Oct 2025 – Present",
-    title: "IT and Communications Officer (Volunteer)",
+    period: "Jun 2026 – Nov 2026",
+    title: "IT Assistant",
+    organization: "Quest Financial Services",
+    description:
+      "Provided Tier 1–2 ICT support across workstations, printers, and peripherals. Supported LAN/WAN/firewall diagnostics, patching, user access controls, and backup/DR operations.",
+    highlight: "Tier 1–2 Enterprise ICT",
+  },
+  {
+    period: "Feb 2026 – Apr 2026",
+    title: "Program Support & Usability Tester",
+    organization: "Impact Hub Lusaka · ASM Digital System",
+    description:
+      "In collaboration with UNDP and the Ministry of Mines. Conducted usability testing, documented platform issues, and guided stakeholder onboarding.",
+    highlight: "UNDP & Ministry of Mines",
+  },
+  {
+    period: "May 2025 – Jan 2026",
+    title: "IT & Communications Officer",
     organization: "Impact Hub Lusaka",
     description:
-      "Providing frontline IT support across Windows/Linux environments. Developed a custom Learning Management System (LMS) and managed M365 ecosystems, network infrastructure, and automation.",
+      "Contributed to designing, deploying, and testing an internal LMS (500+ users), authored technical guides, and maintained daily ICT operations.",
     highlight: "500+ LMS Users · 60% Admin Reduction",
   },
   {
-    period: "Mar 2025 – Jan 2026",
-    title: "IT Support Officer (Part-Time)",
-    organization: "UN Youth Chapter Cavendish",
+    period: "Mar 2024 – Apr 2025",
+    title: "Technical Support Officer (Part-Time)",
+    organization: "UN Youth Chapter, Cavendish University",
     description:
-      "Managed AV systems, communication tools (Teams/Zoom/Outlook), and internal digital platforms. Increased user engagement by 70% through technical training initiatives.",
-    highlight: "+70% User Engagement",
+      "Installed and tested communication software while supporting networking, projectors, and audiovisual equipment for events and meetings.",
+    highlight: "AV & Event Infrastructure",
   },
   {
-    period: "Mar 2024 – Dec 2024",
-    title: "Graphic Designer & Web Developer (Intern)",
+    period: "May 2023 – Jan 2024",
+    title: "Web Developer & Graphic Designer",
     organization: "Law Bridge Zambia",
     description:
-      "Led technical development of the organizational website using HTML/CSS/JS. Authored technical guides and spearheaded viral content creation reaching 1M+ views.",
+      "Built and maintained organizational web pages (HTML/CSS/JS), ran usability checks, and designed digital campaigns reaching 1M+ views.",
     highlight: "1M+ Content Reach",
   },
   {
@@ -361,7 +460,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     title: "Founder – IT Technician & Designer",
     organization: "Zion Visuals",
     description:
-      "Directing end-to-end digital services for small businesses, including system maintenance, security updates, and comprehensive brand identity design.",
-    highlight: "End-to-End IT & Identity",
+      "Delivering IT maintenance, workstation security updates, and brand identity design for small businesses.",
+    highlight: "Independent Practice",
   },
 ];

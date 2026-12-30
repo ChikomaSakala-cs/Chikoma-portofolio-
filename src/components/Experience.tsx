@@ -25,15 +25,15 @@ export default function Experience() {
           {EXPERIENCE.map((item) => (
             <li
               key={item.organization + item.period}
-              className="relative grid grid-cols-1 gap-2 lg:grid-cols-12 lg:gap-8"
+              className="group relative grid grid-cols-1 gap-2 lg:grid-cols-12 lg:gap-8"
             >
               <span
                 aria-hidden="true"
-                className="absolute -left-[32px] top-[7px] h-[7px] w-[7px] rounded-full border border-fg-muted bg-bg sm:-left-[44px]"
+                className="absolute -left-[32px] top-[7px] h-[7px] w-[7px] rounded-full border border-fg-muted bg-bg transition-colors duration-150 group-hover:border-fg group-hover:bg-fg sm:-left-[44px]"
               />
 
               <div className="lg:col-span-3">
-                <p className="font-mono text-xs text-fg-muted tabular-nums">
+                <p className="font-mono text-xs text-fg-muted tabular-nums transition-colors duration-150 group-hover:text-fg">
                   {item.period}
                 </p>
               </div>
@@ -43,7 +43,7 @@ export default function Experience() {
                   <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-fg">
                     {item.title}
                   </h3>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle transition-colors duration-150 group-hover:text-fg-muted">
                     {item.organization}
                   </span>
                 </div>
@@ -53,7 +53,7 @@ export default function Experience() {
                 </p>
 
                 {item.highlight && (
-                  <p className="mt-3 inline-flex rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted tabular-nums">
+                  <p className="mt-3 inline-flex rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted tabular-nums transition-colors duration-150 group-hover:border-border-strong group-hover:text-fg">
                     {item.highlight}
                   </p>
                 )}

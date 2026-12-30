@@ -12,7 +12,7 @@ export function generateVCard(): string {
     `EMAIL;TYPE=PREF,INTERNET:${PROFILE.email}`,
     "ADR;TYPE=WORK:;;Lusaka;;;Zambia",
     `URL:${PROFILE.website}`,
-    `NOTE:ICTAZ Member (LI003717) | GitHub: ${PROFILE.github} | LinkedIn: ${PROFILE.linkedin}`,
+    `NOTE:ICTAZ Member (LI003717) | GitHub: ${PROFILE.github} | Behance: ${PROFILE.behance} | LinkedIn: ${PROFILE.linkedin}`,
     "END:VCARD",
   ];
 

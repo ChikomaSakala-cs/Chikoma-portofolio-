@@ -25,6 +25,14 @@ export default function Footer() {
             GitHub
           </a>
           <a
+            href={PROFILE.behance}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors duration-150 hover:text-fg"
+          >
+            Behance
+          </a>
+          <a
             href={PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"

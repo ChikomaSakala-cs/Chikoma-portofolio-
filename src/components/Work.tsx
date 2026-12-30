@@ -147,14 +147,14 @@ export default function Work() {
           </div>
         </div>
 
-        <div className="mt-12 space-y-16">
+        <div key={activeCategory} className="animate-fade-in mt-12 space-y-16">
           {showCaseStudies && (
             <div>
               <div className="divide-y divide-border border-y border-border">
                 {filteredStudies.map((study) => (
                   <article
                     key={study.id}
-                    className="grid grid-cols-1 gap-6 py-8 transition-colors duration-150 lg:grid-cols-12 lg:items-start lg:gap-8"
+                    className="-mx-3 grid grid-cols-1 gap-6 rounded-md px-3 py-8 transition-colors duration-150 hover:bg-surface/80 lg:grid-cols-12 lg:items-start lg:gap-8"
                   >
                     <div className="lg:col-span-3">
                       <div className="flex items-center gap-2 font-mono text-xs text-fg-subtle tabular-nums">
@@ -206,18 +206,35 @@ export default function Work() {
                           </p>
                         ))}
                       </div>
-                      <button
-                        type="button"
-                        onClick={(e) => openStudy(study, e.currentTarget)}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong cursor-pointer"
-                      >
-                        <span>Read Case Study</span>
-                        <ArrowRight
-                          size={13}
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                        <a
+                          href={study.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/gh inline-flex h-9 items-center gap-1 rounded-md border border-border bg-bg px-3 text-xs font-medium text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg active:opacity-80"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight
+                            size={13}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                            className="transition-transform duration-150 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5"
+                          />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={(e) => openStudy(study, e.currentTarget)}
+                          className="group/btn inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong hover:bg-surface-subtle active:opacity-80 cursor-pointer"
+                        >
+                          <span>Case Study</span>
+                          <ArrowRight
+                            size={13}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                            className="transition-transform duration-150 group-hover/btn:translate-x-0.5"
+                          />
+                        </button>
+                      </div>
                     </div>
                   </article>
                 ))}
@@ -237,9 +254,25 @@ export default function Work() {
                     inspect full-screen.
                   </p>
                 </div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle tabular-nums">
-                  {String(DESIGN_WORKS.length).padStart(2, "0")} Plates
-                </span>
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle tabular-nums">
+                    {String(DESIGN_WORKS.length).padStart(2, "0")} Plates
+                  </span>
+                  <a
+                    href={PROFILE.behance}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.06em] text-fg transition-opacity duration-150 hover:opacity-75"
+                  >
+                    <span>Behance</span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
@@ -252,7 +285,7 @@ export default function Work() {
                       type="button"
                       onClick={(e) => openLightbox(idx, e.currentTarget)}
                       aria-label={`Inspect ${work.client}: ${work.title} full-screen`}
-                      className="block w-full bg-surface-subtle p-4 text-left transition-colors duration-150 cursor-pointer"
+                      className="block w-full bg-surface-subtle p-4 text-left transition-opacity duration-200 group-hover:opacity-95 cursor-pointer"
                     >
                       <Image
                         src={work.imageSrc}
@@ -260,7 +293,7 @@ export default function Work() {
                         width={work.width}
                         height={work.height}
                         unoptimized
-                        className="block h-auto w-full border border-border"
+                        className="block h-auto w-full border border-border transition-colors duration-150 group-hover:border-border-strong"
                       />
                     </button>
 
@@ -282,7 +315,7 @@ export default function Work() {
                         type="button"
                         onClick={(e) => openLightbox(idx, e.currentTarget)}
                         aria-label={`Open ${work.title} in lightbox`}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-bg text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg cursor-pointer"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-bg text-fg-muted transition-colors duration-150 group-hover:border-border-strong group-hover:text-fg hover:border-fg hover:text-fg cursor-pointer"
                       >
                         <Maximize2
                           size={13}
@@ -298,19 +331,40 @@ export default function Work() {
           )}
         </div>
 
-        <div className="mt-12 flex items-center justify-between border-t border-border pt-6">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 sm:flex-row sm:items-center">
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">
-            Source &amp; Repositories
+            Code &amp; Design Archives
           </p>
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[13px] font-medium text-fg transition-opacity duration-150 hover:opacity-75"
-          >
-            <span>View repositories on GitHub</span>
-            <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-6">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-[13px] font-medium text-fg transition-opacity duration-150 hover:opacity-75"
+            >
+              <span>GitHub Repositories</span>
+              <ArrowUpRight
+                size={14}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+            <a
+              href={PROFILE.behance}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-[13px] font-medium text-fg transition-opacity duration-150 hover:opacity-75"
+            >
+              <span>Behance Portfolio</span>
+              <ArrowUpRight
+                size={14}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          </div>
         </div>
       </div>
 

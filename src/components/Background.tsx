@@ -34,7 +34,7 @@ export default function Background() {
               {CREDENTIALS.map((cred) => (
                 <div
                   key={cred.institution + cred.title}
-                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-4"
+                  className="-mx-2 grid grid-cols-1 gap-2 rounded-sm px-2 py-5 transition-colors duration-150 hover:bg-surface/70 sm:grid-cols-12 sm:gap-4"
                 >
                   <div className="sm:col-span-4">
                     <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
@@ -63,7 +63,10 @@ export default function Background() {
             </h3>
             <div className="mt-4 divide-y divide-border border border-border bg-surface">
               {LEADERSHIP_INITIATIVES.map((item) => (
-                <div key={item.title} className="p-6">
+                <div
+                  key={item.title}
+                  className="p-6 transition-colors duration-150 hover:bg-surface-subtle/60"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
                     {item.organization}
                   </p>
@@ -85,7 +88,10 @@ export default function Background() {
           </h3>
           <div className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {SKILL_GROUPS.map((group) => (
-              <div key={group.title} className="bg-surface p-6">
+              <div
+                key={group.title}
+                className="bg-surface p-6 transition-colors duration-150 hover:bg-surface-subtle/50"
+              >
                 <p className="font-mono text-[11px] text-fg-subtle tabular-nums">
                   {group.index}
                 </p>

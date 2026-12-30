@@ -162,31 +162,47 @@ export default function Contact() {
                 <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
                   Profiles
                 </dt>
-                <dd className="flex items-center gap-4 text-[13px] font-medium text-fg">
+                <dd className="flex flex-wrap items-center justify-end gap-4 text-[13px] font-medium text-fg">
                   <a
                     href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 transition-opacity duration-150 hover:opacity-75"
+                    className="group inline-flex items-center gap-0.5 transition-opacity duration-150 hover:opacity-75"
                   >
                     <span>GitHub</span>
                     <ArrowUpRight
                       size={13}
                       strokeWidth={1.75}
                       aria-hidden="true"
+                      className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                  <a
+                    href={PROFILE.behance}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-0.5 transition-opacity duration-150 hover:opacity-75"
+                  >
+                    <span>Behance</span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </a>
                   <a
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 transition-opacity duration-150 hover:opacity-75"
+                    className="group inline-flex items-center gap-0.5 transition-opacity duration-150 hover:opacity-75"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight
                       size={13}
                       strokeWidth={1.75}
                       aria-hidden="true"
+                      className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </a>
                 </dd>

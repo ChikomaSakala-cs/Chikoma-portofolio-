@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
-import { CaseStudy, PROFILE } from "@/data/portfolio";
+import { CaseStudy } from "@/data/portfolio";
 
 interface CaseStudyDrawerProps {
   study: CaseStudy | null;
@@ -45,10 +45,10 @@ export default function CaseStudyDrawer({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 bg-black/40 transition-opacity duration-150 dark:bg-black/65"
+        className="animate-fade-in fixed inset-0 bg-black/40 dark:bg-black/65"
       />
 
-      <div className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-border bg-surface">
+      <div className="animate-drawer-in relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-border bg-surface">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface px-6 py-4 sm:px-8">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-muted">
             <span>{study.index}</span>
@@ -149,18 +149,23 @@ export default function CaseStudyDrawer({
         <div className="border-t border-border bg-bg px-6 py-4 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <a
-              href={PROFILE.github}
+              href={study.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-xs text-fg-muted transition-colors duration-150 hover:text-fg"
+              className="group inline-flex items-center gap-1 font-mono text-xs text-fg-muted transition-colors duration-150 hover:text-fg"
             >
-              <span>GitHub</span>
-              <ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
+              <span>View on GitHub</span>
+              <ArrowUpRight
+                size={13}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
             <a
               href="#contact"
               onClick={onClose}
-              className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-surface px-4 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong"
+              className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-surface px-4 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong hover:bg-surface-subtle active:opacity-80"
             >
               Request Walkthrough
             </a>
