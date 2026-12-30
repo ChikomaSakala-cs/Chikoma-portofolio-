@@ -287,6 +287,19 @@ export default function JourneyExperience() {
         </div>
       )}
 
+      {/* Subtle auto-hiding first-interaction hint */}
+      {mode === "3d" &&
+        !selectedNode &&
+        !showIntro &&
+        visitedNodes.length === 0 &&
+        activeChapter.id !== "chapter-5" && (
+          <div
+            className={`pointer-events-none fixed bottom-20 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border px-3.5 py-1.5 font-mono text-[10.5px] backdrop-blur-xs ${hudSurface}`}
+          >
+            Click any pin to inspect · Drag to rotate
+          </div>
+        )}
+
       {/* Chapter 5 Closing Card */}
       {mode === "3d" &&
         activeChapter.id === "chapter-5" &&

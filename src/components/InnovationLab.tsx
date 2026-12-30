@@ -5,14 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 import { INNOVATION_ITEMS, LAB_STATUSES, LabStatus } from "@/data/innovation";
 
 const STATUS_STYLE: Record<Exclude<LabStatus, "All">, string> = {
-  Completed:
-    "border-emerald-700/30 bg-emerald-50 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-950/40 dark:text-emerald-300",
-  "In Development":
-    "border-amber-700/30 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-950/40 dark:text-amber-300",
-  Experimental:
-    "border-border-strong/60 bg-surface-subtle text-fg-muted",
-  Planned:
-    "border-border bg-bg text-fg-subtle",
+  Completed: "border-accent bg-accent font-semibold text-accent-fg",
+  "In Development": "border-fg/30 bg-surface-subtle text-fg",
+  Experimental: "border-border-strong bg-bg text-fg-muted",
+  Planned: "border-border bg-bg text-fg-subtle",
 };
 
 export default function InnovationLab() {

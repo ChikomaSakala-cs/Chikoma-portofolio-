@@ -93,7 +93,7 @@ export default function CaseStudyDrawer({
               {study.liveUrl && (
                 <span
                   aria-hidden="true"
-                  className="h-[5px] w-[5px] rounded-full bg-emerald-600 dark:bg-emerald-400"
+                  className="h-[6px] w-[6px] rounded-full border border-fg/25 bg-accent"
                 />
               )}
               <span>{study.status}</span>

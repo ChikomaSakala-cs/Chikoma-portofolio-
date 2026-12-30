@@ -19,9 +19,13 @@ export default function Footer() {
         <div className="flex flex-wrap items-center gap-5 font-mono text-xs text-fg-muted">
           <Link
             href="/journey"
-            className="text-fg transition-opacity duration-150 hover:opacity-75"
+            className="inline-flex items-center gap-1.5 text-fg transition-opacity duration-150 hover:opacity-75"
           >
-            3D Journey
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full border border-fg/25 bg-accent"
+            />
+            <span>3D Journey</span>
           </Link>
           <a
             href={PROFILE.cvUrl}
