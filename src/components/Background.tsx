@@ -15,7 +15,7 @@ export default function Background() {
       <div className="mx-auto max-w-[1120px] px-6 py-20 sm:px-8 sm:py-24">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
-            02 / Credentials &amp; Capabilities
+            03 / Credentials &amp; Capabilities
           </p>
           <h2
             id="background-heading"

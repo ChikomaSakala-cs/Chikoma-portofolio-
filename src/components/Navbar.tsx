@@ -8,6 +8,7 @@ import { PROFILE } from "@/data/portfolio";
 import { downloadVCard } from "@/lib/vcard";
 
 const NAV_LINKS = [
+  { label: "Story", href: "#story" },
   { label: "Work", href: "#work" },
   { label: "Background", href: "#background" },
   { label: "Experience", href: "#experience" },

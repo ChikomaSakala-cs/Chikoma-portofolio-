@@ -148,20 +148,40 @@ export default function CaseStudyDrawer({
 
         <div className="border-t border-border bg-bg px-6 py-4 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <a
-              href={study.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 font-mono text-xs text-fg-muted transition-colors duration-150 hover:text-fg"
-            >
-              <span>View on GitHub</span>
-              <ArrowUpRight
-                size={13}
-                strokeWidth={1.75}
-                aria-hidden="true"
-                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
+            <div className="flex flex-wrap items-center gap-4">
+              {study.liveUrl && (
+                <a
+                  href={study.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1 font-mono text-xs font-medium text-fg transition-opacity duration-150 hover:opacity-75"
+                >
+                  <span>Live App</span>
+                  <ArrowUpRight
+                    size={13}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              )}
+              {study.githubUrl && (
+                <a
+                  href={study.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1 font-mono text-xs text-fg-muted transition-colors duration-150 hover:text-fg"
+                >
+                  <span>View on GitHub</span>
+                  <ArrowUpRight
+                    size={13}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              )}
+            </div>
             <a
               href="#contact"
               onClick={onClose}

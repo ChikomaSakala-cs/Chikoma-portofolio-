@@ -1,14 +1,15 @@
 export const LINKS = {
   github: "https://github.com/Chikothe3rd",
-  behance: "https://www.behance.net/zambianscout",
-  linkedin: "https://zm.linkedin.com/in/chikoma-sakala-8ab64429b",
+  behance: "https://www.behance.net/zambianscout/projects",
+  behanceLabel: "behance.net/zambianscout/projects",
+  linkedin: "https://www.linkedin.com/in/chikoma-sakala-8ab64429b/",
   website: "https://chikoma-portfolio.vercel.app",
 } as const;
 
 export const PROFILE = {
   name: "Chikoma Sakala",
   brand: "CHIKOMA.",
-  roles: "Software Engineer, AI/ML, IT Support & Graphic Designer",
+  roles: "Software Engineer, Web Developer, Cybersecurity & Graphic Designer",
   credential: "ICTAZ Licentiate Member",
   credentialShort: "ICTAZ",
   registryNo: "No. LI003717",
@@ -18,10 +19,11 @@ export const PROFILE = {
   phoneHref: "tel:+260974039280",
   github: LINKS.github,
   behance: LINKS.behance,
+  behanceLabel: LINKS.behanceLabel,
   linkedin: LINKS.linkedin,
   website: LINKS.website,
   summary:
-    "Building reliable software, AI-assisted workflows, enterprise IT infrastructure, and clear visual systems. ICTAZ Licentiate Member focused on practical execution across engineering, operations, and design.",
+    "Computing graduate (Merit, GPA 3.8) building web and database-backed software, enterprise IT systems, and visual design for real-world challenges across Zambia—from ZRA tax validation and telecom telemetry to conservation and mining digitization.",
 } as const;
 
 export interface MetricItem {
@@ -30,10 +32,27 @@ export interface MetricItem {
 }
 
 export const HERO_METRICS: MetricItem[] = [
-  { value: "2+ Yrs", label: "Enterprise IT" },
+  { value: "3.8 GPA", label: "BSc Computing (Merit)" },
+  { value: "2+ Yrs", label: "Enterprise IT & Web" },
   { value: "500+", label: "LMS Users" },
   { value: "1M+", label: "Content Reach" },
 ];
+
+export const STORY = {
+  headline: "From visual craft to systems built for Zambia.",
+  paragraphs: [
+    "I started out designing brand identities through Zion Visuals and building public web pages and civic campaigns at Law Bridge Zambia. That early mix of design and web development taught me a simple rule: technology only matters when ordinary people can actually understand and use it.",
+    "While completing my BSc in Computing (Merit, GPA 3.8) at Cavendish University—focusing on data structures, artificial intelligence, enterprise networking, and network security—I stepped into frontline IT operations. I supported campus infrastructure at the UN Youth Chapter, helped deploy an internal LMS for 500+ learners at Impact Hub Lusaka, tested the ASM Digital System alongside UNDP and the Ministry of Mines and Minerals Development, and handled Tier 1–2 enterprise support, networking, and security operations at Quest Financial Services.",
+    "Today, those disciplines converge in software built for real bottlenecks on the ground: automated ZRA invoice validation, telecom tower anomaly detection, campus ordering logistics, conservation technology, and agricultural tools—paired with clean visual communication on Behance.",
+  ],
+  ledger: [
+    { label: "Base", value: "Lusaka, Zambia (Open nationwide)" },
+    { label: "Discipline", value: "Software · AI · Security · Design" },
+    { label: "Degree", value: "BSc Computing · Merit (3.8 GPA)" },
+    { label: "ZAQA Ref", value: "CERT-2026-048641 (NQF Level 7)" },
+    { label: "Registry", value: "ICTAZ Licentiate · LI003717" },
+  ],
+} as const;
 
 export const WORK_CATEGORIES = [
   "All",
@@ -58,129 +77,176 @@ export interface CaseStudy {
   impact: string;
   metrics: MetricItem[];
   tech: string[];
-  githubUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "eco-sentinel",
+    id: "smart-invoice-validator",
     index: "01",
+    title: "Smart Invoice & Tax Validator",
+    category: "Software & AI",
+    role: "Full-Stack & QA · Automated Tests",
+    status: "Live Tool",
+    year: "2026",
+    summary:
+      "Browser tool validating CSV, JSON, and XML invoices for TPIN, date, and VAT errors prior to ZRA submission, displaying corrections side-by-side.",
+    problem:
+      "Small businesses and finance teams frequently hit rejections when submitting invoice files to the Zambia Revenue Authority because of TPIN formatting mistakes, invalid dates, or VAT calculation mismatches.",
+    architecture:
+      "Built as a client-side React and TypeScript validation workspace that parses CSV, JSON, and XML uploads directly in the browser, flags rule violations with side-by-side corrected output, and runs under automated test coverage.",
+    impact:
+      "Lets teams catch and fix TPIN, date, and VAT errors before official ZRA submission without installing desktop software or exposing drafts unnecessarily.",
+    metrics: [
+      { value: "CSV / JSON / XML", label: "Formats Checked" },
+      { value: "Automated", label: "Test Coverage" },
+    ],
+    tech: ["React", "TypeScript", "Automated Tests", "ZRA Tax Validation"],
+    liveUrl: "https://zra-smartx.vercel.app",
+    githubUrl: LINKS.github,
+  },
+  {
+    id: "smart-tower-monitoring",
+    index: "02",
+    title: "Smart Tower Monitoring Platform",
+    category: "Software & AI",
+    role: "Builder · INFRATEL & UNZA iHub Hackathon",
+    status: "Hackathon Build",
+    year: "2026",
+    summary:
+      "Telecom tower telemetry dashboard with live alerts, mapping, role-based access, and a Python service flagging fuel theft and equipment wear.",
+    problem:
+      "Operating distributed telecom towers creates costly blind spots around sudden fuel loss, unplanned downtime, and aging hardware across remote sites.",
+    architecture:
+      "Combines a React dashboard with interactive mapping, role-based access control, a Node.js API backed by PostgreSQL, and a Python anomaly-detection service flagging fuel theft and equipment wear in real time.",
+    impact:
+      "Demonstrated unified tower visibility, live operational alerting, and actionable anomaly flags during the INFRATEL and UNZA iHub Hackathon.",
+    metrics: [
+      { value: "Live Alerts", label: "Mapping & RBAC" },
+      { value: "Python", label: "Anomaly Service" },
+    ],
+    tech: ["React", "Node.js", "PostgreSQL", "Python"],
+    githubUrl: LINKS.github,
+  },
+  {
+    id: "campus-eats",
+    index: "03",
+    title: "Campus Eats",
+    category: "Software & AI",
+    role: "Full-Stack Developer",
+    status: "Web Application",
+    year: "2026",
+    summary:
+      "Campus food-ordering platform featuring dedicated buyer, vendor, and runner dashboards with end-to-end order tracking.",
+    problem:
+      "On-campus dining relies on informal messaging and manual queues that slow down order handoffs between students, vendors, and delivery runners.",
+    architecture:
+      "Built with React, TypeScript, and Supabase using role-separated buyer, vendor, and runner views connected through synchronized order state transitions and live tracking.",
+    impact:
+      "Gives each participant a focused interface from order placement through vendor preparation and runner delivery confirmation.",
+    metrics: [
+      { value: "3 Roles", label: "Buyer · Vendor · Runner" },
+      { value: "Live", label: "Order Tracking" },
+    ],
+    tech: ["React", "TypeScript", "Supabase", "Role-Based UX"],
+    githubUrl: LINKS.github,
+  },
+  {
+    id: "eco-sentinel",
+    index: "04",
     title: "ECO-Sentinel",
     category: "Software & AI",
     role: "Builder · PachiPanda Challenge",
     status: "Top 50 Innovator",
     year: "2026",
     summary:
-      "Conservation technology software built for the PachiPanda Challenge to support environmental monitoring and response.",
+      "Conservation technology software solution recognized among the Top 50 Innovators in Zambia.",
     problem:
-      "Local conservation teams need practical, accessible software tools to capture and act on environmental signals without relying on complex legacy platforms.",
+      "Local conservation teams need practical, accessible software tools to capture and act on environmental signals without relying on complex legacy systems.",
     architecture:
       "Structured as a lightweight web and data workflow focused on straightforward field reporting, clear data capture, and actionable status tracking.",
     impact:
       "Recognized among the Top 50 Innovators in Zambia in the PachiPanda Challenge.",
     metrics: [
       { value: "Top 50", label: "Zambia Innovator" },
-      { value: "Agri & Eco", label: "Conservation Tech" },
+      { value: "Conservation", label: "Tech Solution" },
     ],
-    tech: ["Software", "Conservation Tech", "Data Systems", "Web App"],
-    // Replace with the specific ECO-Sentinel repository URL
+    tech: ["Software Engineering", "Conservation Tech", "Data Systems", "Web App"],
     githubUrl: LINKS.github,
   },
   {
     id: "agri-extension",
-    index: "02",
+    index: "05",
     title: "Agri-Extension Platform",
     category: "Software & AI",
     role: "Developer · Green Code Hackathon",
     status: "BongoHive Build",
     year: "2026",
     summary:
-      "Digital tool built at BongoHive's Green Code Hackathon to strengthen the daily work of agricultural extension officers in Zambia.",
+      "Software built at BongoHive's Green Code Hackathon to strengthen the field work of agricultural extension officers across Zambia.",
     problem:
       "Agricultural extension officers coordinate across dispersed farming communities where fragmented record-keeping slows down guidance and follow-up.",
     architecture:
-      "Built with React, Node.js, and structured database storage to organize farmer outreach records and simplify field-level decision support.",
+      "Built with React, Node.js, and structured database storage to organize farmer outreach records and simplify field-level advisory workflows.",
     impact:
-      "Delivered a working hackathon prototype aimed at streamlining agricultural advisory workflows across Zambia.",
+      "Delivered a working hackathon prototype aimed at streamlining agricultural extension support across Zambia.",
     metrics: [
-      { value: "AgriTech", label: "Field Ops" },
-      { value: "Zambia", label: "Extension Officers" },
+      { value: "AgriTech", label: "Extension Support" },
+      { value: "Zambia", label: "Field Workflows" },
     ],
     tech: ["React", "Node.js", "AgriTech", "Database Systems"],
-    // Replace with the specific Agri-Extension Platform repository URL
     githubUrl: LINKS.github,
   },
   {
     id: "enterprise-lms",
-    index: "03",
+    index: "06",
     title: "Enterprise LMS Strategy",
     category: "IT Systems",
-    role: "Lead Developer · Impact Hub Lusaka",
+    role: "IT & Communications Officer · Impact Hub Lusaka",
     status: "Deployed Internally",
     year: "2025",
     summary:
-      "Internal Learning Management System built to run cross-disciplinary training programs and automate learner progress tracking.",
+      "Internal Learning Management System designed, deployed, and documented to run cross-disciplinary training programs.",
     problem:
-      "Impact Hub Lusaka required a high-performance internal platform to manage cross-disciplinary training programs without manual overhead across facilitators, cohorts, and administrative reporting.",
+      "Impact Hub Lusaka required a reliable internal platform to manage cross-disciplinary training programs without manual overhead across cohorts and administrative reporting.",
     architecture:
-      "Engineered a full-stack LMS aligned with Impact Hub Lusaka's enterprise M365 and Windows/Linux environment, paired with clear documentation and user onboarding.",
+      "Contributed to the design, deployment, testing, and user guide documentation of a full-stack LMS aligned with Impact Hub Lusaka's M365 and daily ICT environment.",
     impact:
-      "Automated student progress tracking for 500+ users, reducing administrative workflow by 60%.",
+      "Automated learner progress tracking for 500+ users, reducing administrative workflow by 60%.",
     metrics: [
       { value: "500+", label: "Active Users" },
       { value: "60%", label: "Admin Reduction" },
     ],
-    tech: ["Full-Stack", "User Architecture", "Analytics", "Enterprise UX"],
-    // Replace with the specific Enterprise LMS repository URL
+    tech: ["LMS Deployment", "User Guides", "M365 & Enterprise IT", "Testing"],
     githubUrl: LINKS.github,
   },
   {
-    id: "bwino-health",
-    index: "04",
-    title: "Bwino Health Ecosystem",
-    category: "Software & AI",
-    role: "Product Architect",
-    status: "Architecture & Prototype",
-    year: "2025",
+    id: "asm-digital-system",
+    index: "07",
+    title: "ASM Digital System QA & Rollout",
+    category: "IT Systems",
+    role: "Program Support & Usability Tester · Impact Hub Lusaka",
+    status: "UNDP & Ministry of Mines",
+    year: "2026",
     summary:
-      "Unified digital touchpoint connecting AI-assisted diagnostics, remote patient monitoring, and partner pharmacies across Zambia.",
+      "Functional and usability testing, issue documentation, infrastructure setup, and stakeholder onboarding for the Artisanal and Small-scale Mining digital system.",
     problem:
-      "Traditional healthcare delivery in Zambia suffers from fragmentation. Patients lack a unified digital touchpoint for diagnostics and medication.",
+      "Transitioning Artisanal and Small-scale Mining (ASM) workflows onto a shared digital platform requires careful usability validation and hands-on onboarding across diverse stakeholder groups.",
     architecture:
-      "Designed as a modular Next.js application unifying patient triage, AI diagnostic workflows, and pharmacy fulfillment behind access controls and data confidentiality standards.",
+      "Executed structured functional and usability testing, logged reproducible defects for platform reliability, supported local infrastructure setup, and delivered clear navigation guidance.",
     impact:
-      "Streamlined medication access across 50+ partner pharmacies and provided 24/7 remote patient monitoring via AI diagnostics.",
+      "Improved platform reliability and user experience in collaboration with UNDP and the Ministry of Mines and Minerals Development.",
     metrics: [
-      { value: "50+", label: "Partner Pharmacies" },
-      { value: "24/7", label: "AI Monitoring" },
+      { value: "UNDP", label: "& Ministry of Mines" },
+      { value: "End-to-End", label: "Usability & Onboarding" },
     ],
-    tech: ["Next.js", "AI Diagnostics", "Product Strategy", "Healthcare Ops"],
-    // Replace with the specific Bwino Health repository URL
-    githubUrl: LINKS.github,
-  },
-  {
-    id: "cleanlink-zambia",
-    index: "05",
-    title: "Cleanlink Zambia",
-    category: "Software & AI",
-    role: "Tech Mentor · Technovation Girls",
-    status: "Global Finalist",
-    year: "2025",
-    summary:
-      "Data-driven environmental waste management initiative mentored under Technovation Girls to global finalist recognition.",
-    problem:
-      "Empowering young women in tech while solving a critical environmental challenge through data-driven waste management in underserved communities.",
-    architecture:
-      "Mentored product architecture from discovery through mobile design, structured waste-collection reporting flows, and technical pitch validation.",
-    impact:
-      "Global finalist project that proved the intersection of youth mentorship and scalable environmental technology.",
-    metrics: [
-      { value: "Global", label: "Finalist Status" },
-      { value: "Mobile", label: "Waste Data Flow" },
+    tech: [
+      "Usability Testing",
+      "QA Documentation",
+      "Stakeholder Onboarding",
+      "Infrastructure",
     ],
-    tech: ["Social Impact", "Mobile Strategy", "Mentorship", "Environment Tech"],
-    // Replace with the specific Cleanlink Zambia repository URL
-    githubUrl: LINKS.github,
   },
 ];
 
@@ -217,7 +283,6 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Swiss editorial poster specimen for Law Bridge Zambia Civic Legal Literacy Campaign",
     description:
       "Visual direction and editorial card series translating legal concepts into plain-language digital content that contributed to 1M+ campaign reach.",
-    // Replace with the specific Behance project URL
     behanceUrl: LINKS.behance,
   },
   {
@@ -235,7 +300,6 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Editorial browser layout and technical guide specimen for Law Bridge Zambia website",
     description:
       "Grid architecture and page templates for the organizational HTML/CSS/JS website alongside structured digital guides authored for public access.",
-    // Replace with the specific Behance project URL
     behanceUrl: LINKS.behance,
   },
   {
@@ -253,7 +317,6 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Geometric monogram construction grid and typography specimen for Zion Visuals",
     description:
       "Identity construction grid, clearspace ratios, monochrome palette rules, and typographic guidelines delivered for small businesses under Zion Visuals.",
-    // Replace with the specific Behance project URL
     behanceUrl: LINKS.behance,
   },
   {
@@ -271,7 +334,6 @@ export const DESIGN_WORKS: DesignWork[] = [
     alt: "Stationery, business card, and digital masthead collateral suite for Zion Visuals",
     description:
       "Cohesive business stationery, presentation systems, and digital mastheads pairing visual consistency with ongoing client system maintenance.",
-    // Replace with the specific Behance project URL
     behanceUrl: LINKS.behance,
   },
 ];
@@ -288,39 +350,50 @@ export const CREDENTIALS: CredentialItem[] = [
     institution: "Cavendish University Zambia",
     title: "BSc in Computing (Merit)",
     type: "Academic Degree",
-    detail: "GPA 3.8 · Oct 2026 · ZAQA Verified (NQF Level 7)",
+    detail:
+      "GPA 3.8 · Awarded Oct 2026 · ZAQA Ref. CERT-2026-048641 (NQF Level 7). Coursework: Data Structures & Algorithms (A+), Artificial Intelligence (A), Network Security & Cryptology (A), Enterprise Networking (A).",
   },
   {
     institution: "ICTAZ",
     title: "Licentiate Member",
     type: "Professional Body",
     detail:
-      "Information and Communications Technology Association of Zambia · No. LI003717",
+      "Information and Communications Technology Association of Zambia · No. LI003717 (Nov 2026).",
+  },
+  {
+    institution: "Amazon",
+    title: "Amazon Junior Software Developer",
+    type: "Professional Certificate",
+    detail:
+      "Software engineering fundamentals, application development, and structured testing.",
   },
   {
     institution: "Microsoft",
     title: "IT Support Specialist",
     type: "Professional Certificate",
     detail:
-      "Secure networking, data backup, cybersecurity, and enterprise troubleshooting",
+      "6-course certificate covering secure networking, data backup, cybersecurity, and troubleshooting (Dec 2025).",
   },
   {
-    institution: "Cisco",
+    institution: "Cisco Learning & Certifications",
     title: "Security Operations Center (SOC)",
     type: "Course Certificate",
-    detail: "Threat monitoring, incident triage, and security operations fundamentals",
+    detail:
+      "Threat detection, incident triage, and security operations fundamentals (Oct 2025).",
   },
   {
     institution: "Johns Hopkins University",
-    title: "Web Development (HTML, CSS & JS)",
+    title: "HTML, CSS & JavaScript for Web Developers",
     type: "Course Certificate",
-    detail: "Responsive front-end architecture and interactive web applications",
+    detail:
+      "Responsive front-end engineering and interactive web applications (Aug 2025).",
   },
   {
     institution: "Adobe",
-    title: "Graphic Designer",
+    title: "Adobe Graphic Designer",
     type: "Professional Certificate",
-    detail: "Visual identity, layout systems, and digital communication design",
+    detail:
+      "Visual identity systems, layout craft, and digital communications (Sep 2025).",
   },
 ];
 
@@ -335,13 +408,13 @@ export const LEADERSHIP_INITIATIVES: LeadershipItem[] = [
     title: "Technovation Girls Mentor",
     organization: "Cleanlink Zambia",
     description:
-      "Leading young innovators in building Cleanlink Zambia—a bridge between tech and environment.",
+      "Mentoring young innovators building Cleanlink Zambia—a global finalist environmental tech initiative.",
   },
   {
     title: "Smart Solar Edu-hubs",
     organization: "Youthteammup",
     description:
-      "Architecting digital solutions for sustainable education hubs under Youthteammup.",
+      "Supporting digital solutions for sustainable education hubs under Youthteammup.",
   },
 ];
 
@@ -356,44 +429,44 @@ export const SKILL_GROUPS: SkillGroup[] = [
     index: "01",
     title: "Software & AI",
     skills: [
-      "React",
-      "Next.js",
+      "JavaScript / TypeScript",
+      "React / Next.js",
       "Vue.js",
       "Node.js",
-      "TypeScript",
-      "HTML / CSS / JS",
-      "Python / Bash",
-      "AI & Data Systems",
-      "Usability Testing",
+      "Python",
+      "PostgreSQL & Supabase",
+      "HTML5 / CSS3",
+      "Functional & Usability Testing",
+      "Data Structures & AI",
     ],
   },
   {
     index: "02",
-    title: "IT Infrastructure",
+    title: "IT Infrastructure & Networking",
     skills: [
       "Windows / Linux / macOS",
       "LAN / WAN & Wi-Fi",
       "Firewall & Connectivity",
       "Workstation Deployment",
-      "Hardware Diagnostics",
-      "Active Directory",
+      "Hardware & Peripherals",
+      "ICT Equipment Tracking",
     ],
   },
   {
     index: "03",
-    title: "Security & Ops",
+    title: "Cybersecurity & Service Ops",
     skills: [
       "User Access Controls",
       "Patching & Virus Scanning",
       "Backup & Disaster Recovery",
-      "SOC Fundamentals",
-      "ICT Standards (ICTAZ)",
+      "Network Security & Cryptology",
+      "Security Operations (SOC)",
       "Technical Documentation",
     ],
   },
   {
     index: "04",
-    title: "Design & Content",
+    title: "Design & Product UX",
     skills: [
       "Graphic Design",
       "Brand Identity",
@@ -428,7 +501,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     title: "Program Support & Usability Tester",
     organization: "Impact Hub Lusaka · ASM Digital System",
     description:
-      "In collaboration with UNDP and the Ministry of Mines. Conducted usability testing, documented platform issues, and guided stakeholder onboarding.",
+      "In collaboration with UNDP and the Ministry of Mines and Minerals Development. Conducted usability testing, documented platform issues, and guided stakeholder onboarding.",
     highlight: "UNDP & Ministry of Mines",
   },
   {

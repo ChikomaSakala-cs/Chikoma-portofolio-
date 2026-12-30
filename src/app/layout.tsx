@@ -15,14 +15,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chikoma Sakala — Software Engineer, AI/ML, IT Support & Graphic Designer",
+  title:
+    "Chikoma Sakala — Software Engineer, Web Developer, Cybersecurity & Graphic Designer",
   description:
-    "Portfolio of Chikoma Sakala (ICTAZ Licentiate Member). 2+ years in enterprise IT, 500+ LMS users, and 1M+ content reach across software engineering, AI/ML, IT systems, and graphic design.",
+    "Portfolio of Chikoma Sakala (BSc Computing Merit, 3.8 GPA · ICTAZ Licentiate Member). Web and database-backed software, ZRA tax validation, telecom monitoring, enterprise IT support, and graphic design.",
   metadataBase: new URL("https://chikoma-portfolio.vercel.app"),
   openGraph: {
-    title: "Chikoma Sakala — Software Engineer, AI/ML, IT Support & Graphic Designer",
+    title:
+      "Chikoma Sakala — Software Engineer, Web Developer, Cybersecurity & Graphic Designer",
     description:
-      "ICTAZ Licentiate Member uniting software engineering, AI/ML, enterprise IT support, and graphic design.",
+      "BSc Computing (Merit, 3.8 GPA) and ICTAZ Licentiate Member building software, enterprise IT systems, and visual design across Zambia.",
     url: "https://chikoma-portfolio.vercel.app",
     siteName: "CHIKOMA.",
     type: "website",
@@ -30,9 +32,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chikoma Sakala — Software Engineer, AI/ML, IT Support & Graphic Designer",
+    title:
+      "Chikoma Sakala — Software Engineer, Web Developer & Graphic Designer",
     description:
-      "ICTAZ Licentiate Member. 2+ Yrs Enterprise IT · 500+ LMS Users · 1M+ Content Reach.",
+      "3.8 GPA BSc Computing · 2+ Yrs Enterprise IT & Web · 500+ LMS Users · 1M+ Content Reach.",
   },
 };
 

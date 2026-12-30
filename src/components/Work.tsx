@@ -101,7 +101,7 @@ export default function Work() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
-              01 / Selected Work
+              02 / Selected Work
             </p>
             <h2
               id="work-heading"
@@ -154,7 +154,7 @@ export default function Work() {
                 {filteredStudies.map((study) => (
                   <article
                     key={study.id}
-                    className="-mx-3 grid grid-cols-1 gap-6 rounded-md px-3 py-8 transition-colors duration-150 hover:bg-surface/80 lg:grid-cols-12 lg:items-start lg:gap-8"
+                    className="-mx-3 grid grid-cols-1 gap-5 rounded-md px-3 py-6 transition-colors duration-150 hover:bg-surface/80 sm:py-7 lg:grid-cols-12 lg:items-start lg:gap-8"
                   >
                     <div className="lg:col-span-3">
                       <div className="flex items-center gap-2 font-mono text-xs text-fg-subtle tabular-nums">
@@ -177,7 +177,7 @@ export default function Work() {
                       <p className="mt-1 font-mono text-xs text-fg-subtle">
                         {study.role}
                       </p>
-                      <p className="mt-3.5 max-w-[58ch] text-[14px] leading-[1.65] text-fg-muted">
+                      <p className="mt-3 max-w-[58ch] text-[14px] leading-[1.65] text-fg-muted">
                         {study.summary}
                       </p>
                       <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -207,20 +207,38 @@ export default function Work() {
                         ))}
                       </div>
                       <div className="flex flex-wrap items-center gap-2 lg:justify-end">
-                        <a
-                          href={study.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group/gh inline-flex h-9 items-center gap-1 rounded-md border border-border bg-bg px-3 text-xs font-medium text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg active:opacity-80"
-                        >
-                          <span>GitHub</span>
-                          <ArrowUpRight
-                            size={13}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                            className="transition-transform duration-150 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5"
-                          />
-                        </a>
+                        {study.liveUrl && (
+                          <a
+                            href={study.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/live inline-flex h-9 items-center gap-1 rounded-md bg-fg px-3 text-xs font-medium text-bg transition-opacity duration-150 hover:opacity-85 active:opacity-80"
+                          >
+                            <span>Live App</span>
+                            <ArrowUpRight
+                              size={13}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                              className="transition-transform duration-150 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5"
+                            />
+                          </a>
+                        )}
+                        {study.githubUrl && (
+                          <a
+                            href={study.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/gh inline-flex h-9 items-center gap-1 rounded-md border border-border bg-bg px-3 text-xs font-medium text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg active:opacity-80"
+                          >
+                            <span>GitHub</span>
+                            <ArrowUpRight
+                              size={13}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                              className="transition-transform duration-150 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5"
+                            />
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={(e) => openStudy(study, e.currentTarget)}
@@ -244,29 +262,42 @@ export default function Work() {
 
           {showDesignGrid && (
             <div>
-              <div className="mb-6 flex flex-col justify-between gap-2 border-b border-border pb-4 sm:flex-row sm:items-end">
+              <div className="mb-8 flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-end">
                 <div>
                   <h3 className="text-lg font-semibold tracking-[-0.015em] text-fg">
                     Graphic Design — Zion Visuals &amp; Law Bridge Zambia
                   </h3>
                   <p className="mt-1 text-[13px] text-fg-muted">
                     Uncropped editorial and identity plates. Select any plate to
-                    inspect full-screen.
+                    inspect full-screen, or browse all design projects on
+                    Behance.
                   </p>
                 </div>
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle tabular-nums">
-                    {String(DESIGN_WORKS.length).padStart(2, "0")} Plates
-                  </span>
+
+                <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
                   <a
                     href={PROFILE.behance}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.06em] text-fg transition-opacity duration-150 hover:opacity-75"
+                    className="group inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-fg px-4 text-[13px] font-medium text-bg transition-opacity duration-150 hover:opacity-85 active:opacity-80"
                   >
-                    <span>Behance</span>
+                    <span>Open Graphic Design Portfolio</span>
                     <ArrowUpRight
-                      size={13}
+                      size={14}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                  <a
+                    href={PROFILE.behance}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 font-mono text-[11px] text-fg-muted underline decoration-border underline-offset-4 transition-colors duration-150 hover:text-fg hover:decoration-fg"
+                  >
+                    <span>{PROFILE.behanceLabel}</span>
+                    <ArrowUpRight
+                      size={11}
                       strokeWidth={1.75}
                       aria-hidden="true"
                       className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -356,7 +387,21 @@ export default function Work() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-1 text-[13px] font-medium text-fg transition-opacity duration-150 hover:opacity-75"
             >
-              <span>Behance Portfolio</span>
+              <span>Behance Projects</span>
+              <ArrowUpRight
+                size={14}
+                strokeWidth={1.75}
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 text-[13px] font-medium text-fg transition-opacity duration-150 hover:opacity-75"
+            >
+              <span>LinkedIn</span>
               <ArrowUpRight
                 size={14}
                 strokeWidth={1.75}

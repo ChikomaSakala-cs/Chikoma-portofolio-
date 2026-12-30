@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import Story from "@/components/Story";
 import Work from "@/components/Work";
 import Background from "@/components/Background";
 import Experience from "@/components/Experience";
@@ -12,6 +13,7 @@ export default function Home() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
+        <Story />
         <Work />
         <Background />
         <Experience />
