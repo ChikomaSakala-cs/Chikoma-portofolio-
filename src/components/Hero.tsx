@@ -1,49 +1,75 @@
-'use client';
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
+import { HERO_METRICS, PROFILE } from "@/data/portfolio";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Download, Send, Zap } from 'lucide-react';
-import { cn } from '@/lib/utils';
-
-const Hero = () => {
+export default function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-32 pb-20 px-6 bg-background overflow-hidden text-center">
-      {/* Narrative Background - Re-centered Gradient */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-indigo-50/30 rounded-full blur-[120px] -z-10" />
-      
-      <div className="max-w-5xl mx-auto w-full flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-10"
+    <section
+      id="top"
+      aria-labelledby="hero-heading"
+      className="mx-auto w-full max-w-[1120px] px-6 pt-20 pb-16 sm:px-8 sm:pt-28 sm:pb-24"
+    >
+      <div className="max-w-3xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+          {PROFILE.credential} · {PROFILE.registryNo} · {PROFILE.location}
+        </p>
+
+        <h1
+          id="hero-heading"
+          className="mt-5 text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-fg"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-black tracking-tighter text-slate-900 leading-[0.9] text-balance">
-            Web Developer, <span className="text-indigo-600">Digital Marketing</span> & Graphic Design.
-          </h1>
+          {PROFILE.name}
+          <span className="mt-2 block text-[clamp(1.35rem,2.9vw,2.2rem)] font-normal leading-[1.2] tracking-[-0.02em] text-fg-muted">
+            {PROFILE.roles}
+          </span>
+        </h1>
 
-          <p className="text-lg md:text-xl text-slate-500 max-w-3xl leading-relaxed font-medium mx-auto text-balance">
-            Crafting high-impact digital experiences with over <span className="text-slate-900 font-bold">2+ years of experience</span>. I blend technical development, strategic marketing, and premium design to help brands stand out.
-          </p>
+        <p className="mt-7 max-w-[60ch] text-[15px] leading-[1.65] text-fg-muted sm:text-[16px]">
+          {PROFILE.summary}
+        </p>
 
-          <div className="flex flex-wrap justify-center gap-6 pt-4">
-            <a
-              href="#projects"
-              className="px-10 py-5 bg-slate-900 text-white text-xs font-black uppercase tracking-[0.2em] rounded-full hover:bg-indigo-600 transition-all shadow-xl shadow-slate-200"
-            >
-              View My Work
-            </a>
-            <a
-              href="#contact"
-              className="px-10 py-5 bg-white border border-slate-200 text-slate-900 text-xs font-black uppercase tracking-[0.2em] rounded-full hover:border-indigo-600 transition-all"
-            >
-              Contact Me
-            </a>
-          </div>
-        </motion.div>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <a
+            href="#work"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-fg px-5 text-[13px] font-medium text-bg transition-opacity duration-150 hover:opacity-85"
+          >
+            View Work
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex h-10 items-center justify-center rounded-md border border-border bg-surface px-5 text-[13px] font-medium text-fg transition-colors duration-150 hover:border-border-strong"
+          >
+            Contact
+          </a>
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center gap-1 px-2 text-[13px] font-medium text-fg-muted transition-colors duration-150 hover:text-fg"
+          >
+            <span>GitHub</span>
+            <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        </div>
       </div>
+
+      <dl className="mt-16 grid grid-cols-1 border-y border-border sm:mt-20 sm:grid-cols-3 sm:divide-x sm:divide-border">
+        {HERO_METRICS.map((metric, idx) => (
+          <div
+            key={metric.label}
+            className={`py-5 sm:py-6 ${
+              idx > 0 ? "border-t border-border sm:border-t-0 sm:pl-8" : ""
+            } ${idx < HERO_METRICS.length - 1 ? "sm:pr-8" : ""}`}
+          >
+            <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">
+              {metric.label}
+            </dt>
+            <dd className="mt-1.5 font-mono text-2xl font-medium tracking-[-0.02em] text-fg tabular-nums sm:text-[28px]">
+              {metric.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
-};
-
-export default Hero;
+}

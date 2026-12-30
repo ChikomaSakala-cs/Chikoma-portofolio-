@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Zion Visuals Digital and Print Collateral Suite">
+  <rect width="1200" height="900" fill="#ECECEA"/>
+
+  <!-- Subtle drafting margin -->
+  <text x="64" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.8" fill="#52525B">ZION VISUALS  ·  COLLATERAL SYSTEM  ·  PRINT &amp; DIGITAL</text>
+  <text x="1136" y="54" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#71717A">4:3 · PLATE 04</text>
+  <line x1="64" y1="72" x2="1136" y2="72" stroke="#D4D4D0" stroke-width="1"/>
+
+  <!-- Left: A4 Letterhead Proportion Sheet -->
+  <rect x="64" y="108" width="470" height="664" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+  <text x="104" y="160" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.6" fill="#09090B">ZION VISUALS.</text>
+  <text x="494" y="158" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A">REF. ZV-2025</text>
+  <line x1="104" y1="184" x2="494" y2="184" stroke="#09090B" stroke-width="1"/>
+
+  <text x="104" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.4" fill="#71717A">CLIENT BRIEF &amp; SPECIFICATION</text>
+  <rect x="104" y="260" width="320" height="10" fill="#18181B"/>
+  <rect x="104" y="286" width="390" height="6" fill="#D4D4D8"/>
+  <rect x="104" y="304" width="372" height="6" fill="#E4E4E7"/>
+  <rect x="104" y="322" width="386" height="6" fill="#E4E4E7"/>
+  <rect x="104" y="340" width="290" height="6" fill="#E4E4E7"/>
+
+  <rect x="104" y="388" width="390" height="1" fill="#E4E4E7"/>
+  <text x="104" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.4" fill="#71717A">DELIVERABLES</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#18181B">
+    <text x="104" y="458">01  Brand Mark &amp; Guidelines</text>
+    <text x="494" y="458" text-anchor="end" fill="#71717A">VECTOR</text>
+    <line x1="104" y1="476" x2="494" y2="476" stroke="#F4F4F5"/>
+    <text x="104" y="502">02  Stationery &amp; Print Suite</text>
+    <text x="494" y="502" text-anchor="end" fill="#71717A">CMYK</text>
+    <line x1="104" y1="520" x2="494" y2="520" stroke="#F4F4F5"/>
+    <text x="104" y="546">03  Digital &amp; Social Templates</text>
+    <text x="494" y="546" text-anchor="end" fill="#71717A">RGB</text>
+    <line x1="104" y1="564" x2="494" y2="564" stroke="#F4F4F5"/>
+    <text x="104" y="590">04  IT &amp; Security Maintenance</text>
+    <text x="494" y="590" text-anchor="end" fill="#71717A">OPS</text>
+  </g>
+
+  <line x1="104" y1="716" x2="494" y2="716" stroke="#E4E4E7"/>
+  <text x="104" y="742" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#71717A">LUSAKA, ZAMBIA</text>
+  <text x="494" y="742" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#71717A">A4 · 210 × 297 MM</text>
+
+  <!-- Right Top: Business Card Front (Dark) -->
+  <rect x="588" y="108" width="548" height="300" fill="#09090B" stroke="#09090B" stroke-width="1"/>
+  <text x="630" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2" fill="#A1A1AA">FRONT  ·  85 × 55 MM</text>
+  <text x="630" y="294" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-1.6" fill="#FAFAFA">ZION VISUALS.</text>
+  <text x="630" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.2" fill="#A1A1AA">BRANDING · WEB · IT SYSTEMS</text>
+
+  <!-- Right Middle: Business Card Back (Light) -->
+  <rect x="588" y="436" width="548" height="220" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+  <text x="630" y="484" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.4" fill="#09090B">Chikoma Sakala</text>
+  <text x="630" y="510" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">FOUNDER — IT TECHNICIAN &amp; DESIGNER</text>
+  <line x1="630" y1="538" x2="1094" y2="538" stroke="#E4E4E7"/>
+  <text x="630" y="576" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#18181B">sakalajrchikoma@gmail.com</text>
+  <text x="630" y="602" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#52525B">+260 974 039 280  ·  Lusaka, Zambia</text>
+
+  <!-- Right Bottom: Digital Masthead Strip -->
+  <rect x="588" y="684" width="548" height="88" fill="#FFFFFF" stroke="#18181B" stroke-width="1"/>
+  <text x="620" y="720" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.6" fill="#71717A">SOCIAL &amp; WEB MASTHEAD</text>
+  <text x="620" y="750" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.5" fill="#09090B">ZION VISUALS — Digital Services for SMEs</text>
+  <text x="1104" y="749" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">2021–2026</text>
+
+  <!-- Footer legend -->
+  <line x1="64" y1="816" x2="1136" y2="816" stroke="#D4D4D0" stroke-width="1"/>
+  <text x="64" y="848" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">SPECIMEN: MONOCHROME PRINT &amp; DIGITAL IDENTITY SYSTEM</text>
+  <text x="1136" y="848" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">EST. JUN 2021</text>
+</svg>

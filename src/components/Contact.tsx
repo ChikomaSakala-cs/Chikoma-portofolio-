@@ -1,158 +1,345 @@
-'use client';
+"use client";
 
-import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { Send, Phone, Mail, MapPin, Github, Linkedin, ArrowRight } from 'lucide-react';
-import emailjs from '@emailjs/browser';
-import { cn } from '@/lib/utils';
+import React, { useEffect, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
+import { downloadVCard } from "@/lib/vcard";
 
-const Contact = () => {
+export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
+  const [status, setStatus] = useState<
+    "idle" | "success" | "error" | "unconfigured"
+  >("idle");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [savedCard, setSavedCard] = useState(false);
+  const [fallbackMailto, setFallbackMailto] = useState<string>(
+    `mailto:${PROFILE.email}`
+  );
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!copiedEmail) return;
+    const t = window.setTimeout(() => setCopiedEmail(false), 1800);
+    return () => window.clearTimeout(t);
+  }, [copiedEmail]);
+
+  useEffect(() => {
+    if (!savedCard) return;
+    const t = window.setTimeout(() => setSavedCard(false), 1800);
+    return () => window.clearTimeout(t);
+  }, [savedCard]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
+  const handleSaveVCard = () => {
+    downloadVCard();
+    setSavedCard(true);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formRef.current) return;
+    const form = formRef.current;
+    if (!form) return;
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
+
+    const data = new FormData(form);
+    const subject = String(data.get("subject") || "");
+    const message = String(data.get("message") || "");
+    const name = String(data.get("user_name") || "");
+    const email = String(data.get("user_email") || "");
+
+    const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+      subject || `Portfolio Inquiry from ${name}`
+    )}&body=${encodeURIComponent(
+      `${message}\n\n—\n${name}\n${email}`.trim()
+    )}`;
+    setFallbackMailto(mailtoHref);
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("unconfigured");
+      return;
+    }
 
     setLoading(true);
-    setSuccess(false);
-    setError(false);
+    setStatus("idle");
 
     try {
-      await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '',
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '',
-        formRef.current,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ''
-      );
-      
-      setSuccess(true);
-      if (formRef.current) formRef.current.reset();
-    } catch (err) {
-      setError(true);
+      await emailjs.sendForm(serviceId, templateId, form, publicKey);
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section id="contact" className="py-20 px-6 bg-white overflow-hidden">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={{
-          hidden: {},
-          visible: { transition: { staggerChildren: 0.2 } }
-        }}
-        className="max-w-7xl mx-auto asymmetric-grid items-start gap-24"
-      >
-        {/* Left: Strategic Context */}
-        <motion.div
-          variants={{
-            hidden: { opacity: 0, x: -30 },
-            visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-          }}
-          className="asymmetric-item-left space-y-16"
-        >
-          <div className="space-y-8">
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-600">Get In Touch</span>
-            <h3 className="text-5xl md:text-7xl font-display font-black leading-none tracking-tighter text-slate-900">
-              Let's <span className="text-slate-400">Work</span> Together.
-            </h3>
-            <p className="text-lg text-slate-500 max-w-lg leading-relaxed font-medium">
-              Available for freelance projects, digital marketing strategy, and high-impact web development. Let's create something amazing.
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="border-t border-border"
+    >
+      <div className="mx-auto max-w-[1120px] px-6 py-20 sm:px-8 sm:py-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
+              04 / Contact
             </p>
-          </div>
-
-          <div className="space-y-8">
-             <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="flex items-center gap-6 group">
-                <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-all">
-                   <Mail size={18} />
-                </div>
-                <div>
-                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Inquiries</p>
-                   <a href="mailto:sakalajrchikoma@gmail.com" className="text-lg font-black text-slate-900 hover:text-indigo-600 transition-colors tracking-tight">sakalajrchikoma@gmail.com</a>
-                </div>
-             </motion.div>
-
-             <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="flex items-center gap-6 group">
-                <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-all">
-                   <Phone size={18} />
-                </div>
-                <div>
-                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Direct Line</p>
-                   <a href="tel:+260974039280" className="text-lg font-black text-slate-900 hover:text-indigo-600 transition-colors tracking-tight">+260 974 039 280</a>
-                </div>
-             </motion.div>
-          </div>
-
-          <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }} className="flex gap-4">
-             {[
-               { icon: Github, href: 'https://github.com/ChikomaSakala', label: 'GitHub' },
-               { icon: Linkedin, href: 'https://zm.linkedin.com/in/chikoma-sakala-8ab64429b', label: 'LinkedIn' },
-             ].map((social, i) => (
-                <a key={i} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 hover:text-indigo-600 hover:bg-white hover:border-indigo-100 transition-all shadow-sm">
-                   <social.icon size={20} />
-                </a>
-             ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Right: Minimalist Form */}
-        <motion.div
-          variants={{
-            hidden: { opacity: 0, x: 30 },
-            visible: { opacity: 1, x: 0, transition: { duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] } }
-          }}
-          className="asymmetric-item-right p-12 md:p-16 rounded-[3rem] bg-slate-50 border border-slate-100"
-        >
-          <form ref={formRef} onSubmit={handleSubmit} className="space-y-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              <motion.div variants={{ hidden: { opacity: 0, y: 5 }, visible: { opacity: 1, y: 0 } }} className="space-y-3">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Your Name</label>
-                <input required name="user_name" type="text" className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-5 text-sm font-bold focus:border-indigo-600 focus:outline-none transition-colors transition-all" />
-              </motion.div>
-              <motion.div variants={{ hidden: { opacity: 0, y: 5 }, visible: { opacity: 1, y: 0 } }} className="space-y-3">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Your Email</label>
-                <input required name="user_email" type="email" className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-5 text-sm font-bold focus:border-indigo-600 focus:outline-none transition-colors transition-all" />
-              </motion.div>
-            </div>
-
-            <motion.div variants={{ hidden: { opacity: 0, y: 5 }, visible: { opacity: 1, y: 0 } }} className="space-y-3">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Subject</label>
-              <input required name="subject" type="text" className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-5 text-sm font-bold focus:border-indigo-600 focus:outline-none transition-colors transition-all" />
-            </motion.div>
-
-            <motion.div variants={{ hidden: { opacity: 0, y: 5 }, visible: { opacity: 1, y: 0 } }} className="space-y-3">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Message</label>
-              <textarea required name="message" rows={5} className="w-full bg-white border border-slate-200 rounded-2xl px-6 py-5 text-sm font-bold focus:border-indigo-600 focus:outline-none transition-colors transition-all resize-none" />
-            </motion.div>
-
-            <motion.button
-              variants={{ hidden: { opacity: 0, scale: 0.95 }, visible: { opacity: 1, scale: 1 } }}
-              disabled={loading}
-              className="w-full py-6 rounded-2xl bg-slate-900 text-white font-black text-xs uppercase tracking-[0.3em] hover:bg-indigo-600 transition-all shadow-2xl shadow-slate-200 flex items-center justify-center gap-4 group"
+            <h2
+              id="contact-heading"
+              className="mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[32px]"
             >
-              {loading ? 'Transmitting Data...' : (
-                <>Send Message <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" /></>
+              Get in Touch
+            </h2>
+            <p className="mt-4 max-w-[42ch] text-[14px] leading-[1.65] text-fg-muted">
+              Available for software engineering, AI/ML workflows, enterprise IT
+              support, and visual identity work.
+            </p>
+
+            <dl className="mt-8 divide-y divide-border border-y border-border">
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
+                  Email
+                </dt>
+                <dd className="flex items-center gap-2">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="text-[13px] font-medium text-fg transition-opacity duration-150 hover:opacity-75"
+                  >
+                    {PROFILE.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-border bg-surface text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg cursor-pointer"
+                  >
+                    {copiedEmail ? (
+                      <Check size={12} strokeWidth={2} aria-hidden="true" />
+                    ) : (
+                      <Copy size={12} strokeWidth={1.75} aria-hidden="true" />
+                    )}
+                  </button>
+                </dd>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
+                  Phone
+                </dt>
+                <dd>
+                  <a
+                    href={PROFILE.phoneHref}
+                    className="font-mono text-[13px] text-fg tabular-nums transition-opacity duration-150 hover:opacity-75"
+                  >
+                    {PROFILE.phone}
+                  </a>
+                </dd>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
+                  Location
+                </dt>
+                <dd className="text-[13px] text-fg-muted">
+                  {PROFILE.location}
+                </dd>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle">
+                  Profiles
+                </dt>
+                <dd className="flex items-center gap-4 text-[13px] font-medium text-fg">
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 transition-opacity duration-150 hover:opacity-75"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </a>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 transition-opacity duration-150 hover:opacity-75"
+                  >
+                    <span>LinkedIn</span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <button
+              type="button"
+              onClick={handleSaveVCard}
+              className="mt-6 inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-4 text-[13px] font-medium text-fg transition-colors duration-150 hover:border-border-strong cursor-pointer"
+            >
+              {savedCard ? (
+                <>
+                  <Check size={14} strokeWidth={2} aria-hidden="true" />
+                  <span className="font-mono text-xs">Saved Chikoma_Sakala.vcf</span>
+                </>
+              ) : (
+                <>
+                  <Download size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Save vCard (.vcf)</span>
+                </>
               )}
-            </motion.button>
+            </button>
+          </div>
 
-            {success && (
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-[10px] font-black text-indigo-600 uppercase tracking-widest pt-4">Transmission Successful. Strategic review in progress.</motion.p>
-            )}
+          <div className="lg:col-span-7">
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              className="space-y-5 border border-border bg-surface p-6 sm:p-8"
+            >
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="user_name"
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    className="h-10 w-full rounded-md border border-border bg-bg px-3 text-[13px] text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:border-fg focus:outline-none"
+                  />
+                </div>
 
-            {error && (
-              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-red-500 font-bold text-sm">Communication failed. Please try again.</motion.p>
-            )}
-          </form>
-        </motion.div>
-      </motion.div>
+                <div className="space-y-2">
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="user_email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    className="h-10 w-full rounded-md border border-border bg-bg px-3 text-[13px] text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:border-fg focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-subject"
+                  className="block font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle"
+                >
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Project inquiry or role"
+                  className="h-10 w-full rounded-md border border-border bg-bg px-3 text-[13px] text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:border-fg focus:outline-none"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-[11px] uppercase tracking-[0.06em] text-fg-subtle"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  required
+                  placeholder="Share brief context, timeline, or goals."
+                  className="w-full resize-none rounded-md border border-border bg-bg px-3 py-2.5 text-[13px] leading-relaxed text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:border-fg focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex h-10 w-full items-center justify-center rounded-md bg-fg px-5 text-[13px] font-medium text-bg transition-opacity duration-150 hover:opacity-85 disabled:opacity-50 cursor-pointer"
+              >
+                {loading ? "Sending..." : "Send Message"}
+              </button>
+
+              {status === "success" && (
+                <p
+                  role="status"
+                  className="border-t border-border pt-4 font-mono text-xs text-fg"
+                >
+                  Message sent. Thank you for reaching out.
+                </p>
+              )}
+
+              {status === "error" && (
+                <p
+                  role="alert"
+                  className="border-t border-border pt-4 text-[13px] text-fg-muted"
+                >
+                  Unable to submit via the form service right now. You can{" "}
+                  <a
+                    href={fallbackMailto}
+                    className="font-medium text-fg underline underline-offset-4"
+                  >
+                    open this message in your email client
+                  </a>
+                  .
+                </p>
+              )}
+
+              {status === "unconfigured" && (
+                <p
+                  role="status"
+                  className="border-t border-border pt-4 text-[13px] text-fg-muted"
+                >
+                  Direct form relay is not configured in this environment.{" "}
+                  <a
+                    href={fallbackMailto}
+                    className="font-medium text-fg underline underline-offset-4"
+                  >
+                    Open in your email client
+                  </a>{" "}
+                  with your message pre-filled.
+                </p>
+              )}
+            </form>
+          </div>
+        </div>
+      </div>
     </section>
   );
-};
-
-export default Contact;
+}

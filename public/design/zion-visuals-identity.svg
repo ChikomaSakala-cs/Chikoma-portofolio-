@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" role="img" aria-label="Zion Visuals SME Brand Identity System">
+  <rect width="900" height="900" fill="#FAFAFA"/>
+
+  <!-- Outer margin frame -->
+  <rect x="48" y="48" width="804" height="804" fill="none" stroke="#18181B" stroke-width="1"/>
+
+  <!-- Header bar -->
+  <line x1="48" y1="108" x2="852" y2="108" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="76" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2" fill="#09090B">ZION VISUALS — IDENTITY GRID</text>
+  <text x="824" y="84" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#71717A">1:1 · SPEC 03</text>
+
+  <!-- Construction grid behind monogram -->
+  <g stroke="#E4E4E7" stroke-width="1">
+    <line x1="210" y1="152" x2="210" y2="552"/>
+    <line x1="330" y1="152" x2="330" y2="552"/>
+    <line x1="450" y1="152" x2="450" y2="552"/>
+    <line x1="570" y1="152" x2="570" y2="552"/>
+    <line x1="690" y1="152" x2="690" y2="552"/>
+    <line x1="170" y1="212" x2="730" y2="212"/>
+    <line x1="170" y1="332" x2="730" y2="332"/>
+    <line x1="170" y1="452" x2="730" y2="452"/>
+    <line x1="170" y1="532" x2="730" y2="532"/>
+    <rect x="210" y="212" width="480" height="320" fill="none" stroke="#A1A1AA" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Geometric ZV Monogram -->
+  <g fill="#09090B">
+    <!-- Z bar top -->
+    <polygon points="270,260 445,260 445,296 322,448 445,448 445,484 270,484 270,448 393,296 270,296"/>
+    <!-- V mark -->
+    <polygon points="478,260 518,260 562,424 606,260 646,260 582,484 542,484"/>
+  </g>
+
+  <!-- Dimension annotations -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#71717A">
+    <text x="450" y="196" text-anchor="middle">CLEARSPACE = 1.0× STROKE</text>
+    <text x="450" y="576" text-anchor="middle">OPTICAL RATIO 3 : 2</text>
+  </g>
+
+  <!-- Bottom Specimen Grid -->
+  <line x1="48" y1="612" x2="852" y2="612" stroke="#18181B" stroke-width="1"/>
+  <line x1="450" y1="612" x2="450" y2="852" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- Left: Typography Specimen -->
+  <text x="76" y="650" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5" fill="#71717A">TYPOGRAPHY</text>
+  <text x="76" y="728" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-3" fill="#09090B">Aa</text>
+  <text x="176" y="698" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#09090B">Grotesk Display</text>
+  <text x="176" y="722" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">0123456789 · TABULAR</text>
+  <text x="76" y="786" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">ABCDEFGHIJKLMNOPQRSTUVWXYZ</text>
+  <text x="76" y="810" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#71717A">abcdefghijklmnopqrstuvwxyz</text>
+
+  <!-- Right: Monochrome Palette System -->
+  <text x="480" y="650" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5" fill="#71717A">NEUTRAL PALETTE</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <rect x="480" y="676" width="76" height="92" fill="#09090B"/>
+    <text x="480" y="790" fill="#09090B">#09090B</text>
+    <text x="480" y="808" fill="#71717A">Carbon</text>
+
+    <rect x="568" y="676" width="76" height="92" fill="#52525B"/>
+    <text x="568" y="790" fill="#09090B">#52525B</text>
+    <text x="568" y="808" fill="#71717A">Graphite</text>
+
+    <rect x="656" y="676" width="76" height="92" fill="#E4E4E7"/>
+    <text x="656" y="790" fill="#09090B">#E4E4E7</text>
+    <text x="656" y="808" fill="#71717A">Hairline</text>
+
+    <rect x="744" y="676" width="76" height="92" fill="#FAFAFA" stroke="#D4D4D8"/>
+    <text x="744" y="790" fill="#09090B">#FAFAFA</text>
+    <text x="744" y="808" fill="#71717A">Paper</text>
+  </g>
+</svg>

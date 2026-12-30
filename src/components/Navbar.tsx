@@ -1,117 +1,150 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { Check, Download, Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
+import { PROFILE } from "@/data/portfolio";
+import { downloadVCard } from "@/lib/vcard";
 
-const navLinks = [
-  { name: 'About', href: '#about' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Contact', href: '#contact' },
-];
+const NAV_LINKS = [
+  { label: "Work", href: "#work" },
+  { label: "Background", href: "#background" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+] as const;
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    if (!saved) return;
+    const timer = window.setTimeout(() => setSaved(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, [saved]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  const handleSaveVCard = () => {
+    downloadVCard();
+    setSaved(true);
+  };
 
   return (
-    <nav
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 py-6',
-        scrolled ? 'bg-white/80 backdrop-blur-md border-b border-slate-100 py-4 shadow-sm' : 'bg-transparent'
-      )}
-    >
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-7xl mx-auto flex items-center justify-between"
-      >
-        <Link href="/" className="text-xl font-display font-black tracking-tighter text-slate-900 group">
-          CHIKOMA<span className="text-indigo-600 transition-transform group-hover:scale-150 inline-block">.</span>
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-xs">
+      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between px-6 sm:px-8">
+        <Link
+          href="#top"
+          className="text-sm font-semibold tracking-tight text-fg transition-opacity duration-150 hover:opacity-75"
+        >
+          {PROFILE.brand}
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-12">
-          {navLinks.map((link, i) => (
-            <motion.div
-              key={link.name}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 + (i * 0.1), ease: [0.16, 1, 0.3, 1] }}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-7 md:flex"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-[13px] font-medium text-fg-muted transition-colors duration-150 hover:text-fg"
             >
-              <Link
-                href={link.href}
-                className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-indigo-600 transition-colors"
-              >
-                {link.name}
-              </Link>
-            </motion.div>
+              {link.label}
+            </a>
           ))}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 1.1, ease: [0.16, 1, 0.3, 1] }}
+        </nav>
+
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={handleSaveVCard}
+            className="inline-flex h-[34px] items-center gap-1.5 rounded-md border border-border bg-surface px-3 text-[12px] font-medium text-fg transition-colors duration-150 hover:border-border-strong cursor-pointer"
           >
-            <Link
-              href="#contact"
-              className="px-6 py-2.5 rounded-full bg-slate-900 text-white text-[10px] font-black uppercase tracking-[0.2em] hover:bg-indigo-600 transition-all shadow-lg shadow-slate-200 active:scale-95"
-            >
-              Collaborate
-            </Link>
-          </motion.div>
+            {saved ? (
+              <>
+                <Check size={13} strokeWidth={2} aria-hidden="true" />
+                <span className="font-mono text-[11px]">Saved</span>
+              </>
+            ) : (
+              <>
+                <Download size={13} strokeWidth={1.75} aria-hidden="true" />
+                <span>Save vCard</span>
+              </>
+            )}
+          </button>
         </div>
 
-        {/* Mobile Nav Toggle */}
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </motion.div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-slate-100 p-8 md:hidden flex flex-col gap-6 shadow-2xl"
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-md border border-border bg-surface text-fg transition-colors duration-150 hover:border-border-strong cursor-pointer"
           >
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-lg font-black tracking-tight text-slate-900"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <div className="flex items-center gap-8 pt-6 border-t border-slate-100">
-              <Github size={24} className="text-slate-400" />
-              <Linkedin size={24} className="text-slate-400" />
-              <Mail size={24} className="text-slate-400" />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
-  );
-};
+            {menuOpen ? (
+              <X size={16} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Menu size={16} strokeWidth={1.75} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
 
-export default Navbar;
+      {menuOpen && (
+        <div
+          id="mobile-nav"
+          className="border-t border-border bg-bg md:hidden"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="mx-auto flex max-w-[1120px] flex-col px-6 py-3"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-border py-3 text-sm font-medium text-fg-muted transition-colors duration-150 hover:text-fg"
+              >
+                {link.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                handleSaveVCard();
+                setMenuOpen(false);
+              }}
+              className="mt-3 mb-1 inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong cursor-pointer"
+            >
+              {saved ? (
+                <>
+                  <Check size={14} strokeWidth={2} aria-hidden="true" />
+                  <span className="font-mono">vCard Saved</span>
+                </>
+              ) : (
+                <>
+                  <Download size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Save vCard</span>
+                </>
+              )}
+            </button>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

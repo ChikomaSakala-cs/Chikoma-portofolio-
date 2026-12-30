@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Law Bridge Zambia Civic Legal Literacy Campaign">
+  <rect width="800" height="1000" fill="#F6F6F4"/>
+
+  <!-- Structural hairline grid -->
+  <g stroke="#DFDFDA" stroke-width="1">
+    <line x1="64" y1="0" x2="64" y2="1000"/>
+    <line x1="736" y1="0" x2="736" y2="1000"/>
+    <line x1="400" y1="64" x2="400" y2="936"/>
+    <line x1="0" y1="64" x2="800" y2="64"/>
+    <line x1="0" y1="140" x2="800" y2="140"/>
+    <line x1="0" y1="610" x2="800" y2="610"/>
+    <line x1="0" y1="860" x2="800" y2="860"/>
+    <line x1="0" y1="936" x2="800" y2="936"/>
+  </g>
+
+  <!-- Masthead -->
+  <text x="64" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2.4" fill="#18181B">LAW BRIDGE ZAMBIA</text>
+  <text x="736" y="110" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="1.6" fill="#52525B">SERIES 01 / 2024</text>
+
+  <!-- Stark structural accent bar -->
+  <rect x="64" y="180" width="72" height="6" fill="#18181B"/>
+
+  <!-- Primary Editorial Headline -->
+  <text x="64" y="290" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-3.5" fill="#09090B">Know</text>
+  <text x="64" y="382" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-3.5" fill="#09090B">Your</text>
+  <text x="64" y="474" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-3.5" fill="#09090B">Rights.</text>
+
+  <!-- Right-column editorial sub-block -->
+  <line x1="428" y1="220" x2="736" y2="220" stroke="#18181B" stroke-width="1"/>
+  <text x="428" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5" fill="#52525B">BRIEF / CIVIC ACCESS</text>
+  <text x="428" y="294" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#18181B">Plain-language legal literacy</text>
+  <text x="428" y="324" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#18181B">designed for rapid mobile</text>
+  <text x="428" y="354" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#18181B">comprehension across Zambia.</text>
+
+  <!-- Structural metric specimen -->
+  <rect x="428" y="410" width="308" height="148" fill="#09090B"/>
+  <text x="456" y="454" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.6" fill="#A1A1AA">CAMPAIGN REACH</text>
+  <text x="456" y="520" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="56" font-weight="600" letter-spacing="-2" fill="#FAFAFA">1M+</text>
+  <text x="610" y="520" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#A1A1AA">views</text>
+
+  <!-- Rule index grid (3 pillars) -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#52525B">
+    <text x="64" y="652" letter-spacing="1.4">01 / EMPLOYMENT</text>
+    <text x="64" y="704" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#09090B">Contract Clarity</text>
+    <text x="64" y="736" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" fill="#52525B">Minimum wage, notice terms,</text>
+    <text x="64" y="760" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" fill="#52525B">and workplace protections.</text>
+
+    <text x="428" y="652" letter-spacing="1.4">02 / CONSUMER &amp; CIVIC</text>
+    <text x="428" y="704" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#09090B">Everyday Guidance</text>
+    <text x="428" y="736" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" fill="#52525B">Clear step-by-step summaries</text>
+    <text x="428" y="760" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" fill="#52525B">backed by verified statutes.</text>
+  </g>
+
+  <!-- Divider band -->
+  <rect x="64" y="808" width="672" height="1" fill="#18181B"/>
+  <text x="64" y="840" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4" fill="#52525B">FORMAT: 4:5 EDITORIAL CAROUSEL  ·  TYPOGRAPHY: SWISS GROTESK + MONO</text>
+
+  <!-- Footer -->
+  <text x="64" y="904" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#09090B">DESIGN &amp; DIRECTION: CHIKOMA SAKALA</text>
+  <text x="736" y="904" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#52525B">LUSAKA, ZM</text>
+</svg>
