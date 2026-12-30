@@ -15,27 +15,24 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Chikoma Sakala — Software Engineer, Web Developer, Cybersecurity & Graphic Designer",
+  title: "Chikoma Sakala — Software Developer & Technology Portfolio",
   description:
-    "Portfolio of Chikoma Sakala (BSc Computing Merit, 3.8 GPA · ICTAZ Licentiate Member). Web and database-backed software, ZRA tax validation, telecom monitoring, enterprise IT support, and graphic design.",
-  metadataBase: new URL("https://chikoma-portfolio.vercel.app"),
+    "I build technology that solves real problems. Portfolio of Chikoma Sakala, a Zambian computing graduate and software developer working across web engineering, AI, IT systems, cybersecurity, and visual design.",
+  metadataBase: new URL("https://chikoma-portofolio.vercel.app"),
   openGraph: {
-    title:
-      "Chikoma Sakala — Software Engineer, Web Developer, Cybersecurity & Graphic Designer",
+    title: "Chikoma Sakala — I build technology that solves real problems.",
     description:
-      "BSc Computing (Merit, 3.8 GPA) and ICTAZ Licentiate Member building software, enterprise IT systems, and visual design across Zambia.",
-    url: "https://chikoma-portfolio.vercel.app",
+      "Zambian computing graduate and software developer building practical web apps, mining/data tools, enterprise IT systems, and visual design — plus an interactive 3D career journey.",
+    url: "https://chikoma-portofolio.vercel.app",
     siteName: "CHIKOMA.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Chikoma Sakala — Software Engineer, Web Developer & Graphic Designer",
+    title: "Chikoma Sakala — Software Developer & 3D Career Journey",
     description:
-      "3.8 GPA BSc Computing · 2+ Yrs Enterprise IT & Web · 500+ LMS Users · 1M+ Content Reach.",
+      "BSc Computing (Merit) · ICTAZ Licentiate Member · 5 live web applications · Interactive 3D career experience.",
   },
 };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { PROFILE } from "@/data/portfolio";
 import { downloadVCard } from "@/lib/vcard";
 
@@ -16,6 +17,19 @@ export default function Footer() {
         </p>
 
         <div className="flex flex-wrap items-center gap-5 font-mono text-xs text-fg-muted">
+          <Link
+            href="/journey"
+            className="text-fg transition-opacity duration-150 hover:opacity-75"
+          >
+            3D Journey
+          </Link>
+          <a
+            href={PROFILE.cvUrl}
+            download="Chikoma_Sakala_CV.pdf"
+            className="transition-colors duration-150 hover:text-fg"
+          >
+            CV
+          </a>
           <a
             href={PROFILE.github}
             target="_blank"
@@ -40,18 +54,12 @@ export default function Footer() {
           >
             LinkedIn
           </a>
-          <a
-            href={`mailto:${PROFILE.email}`}
-            className="transition-colors duration-150 hover:text-fg"
-          >
-            Email
-          </a>
           <button
             type="button"
             onClick={downloadVCard}
             className="transition-colors duration-150 hover:text-fg cursor-pointer"
           >
-            Save vCard
+            vCard
           </button>
           <a
             href="#top"

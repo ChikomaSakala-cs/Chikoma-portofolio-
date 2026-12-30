@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
 import { CaseStudy } from "@/data/portfolio";
 
@@ -112,6 +113,19 @@ export default function CaseStudyDrawer({
           </h3>
           <p className="mt-1.5 font-mono text-xs text-fg-muted">{study.role}</p>
 
+          {study.previewSrc && (
+            <div className="mt-6 overflow-hidden border border-border bg-surface-subtle p-2">
+              <Image
+                src={study.previewSrc}
+                alt={study.previewAlt || `${study.title} schematic preview`}
+                width={1200}
+                height={675}
+                unoptimized
+                className="block h-auto w-full border border-border"
+              />
+            </div>
+          )}
+
           <dl className="mt-7 grid grid-cols-2 divide-x divide-border border-y border-border">
             {study.metrics.map((metric, idx) => (
               <div
@@ -128,8 +142,8 @@ export default function CaseStudyDrawer({
             ))}
           </dl>
 
-          <div className="mt-8 space-y-8">
-            <section className="border-b border-border pb-7">
+          <div className="mt-8 space-y-7">
+            <section className="border-b border-border pb-6">
               <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
                 01 / Problem
               </h4>
@@ -138,27 +152,36 @@ export default function CaseStudyDrawer({
               </p>
             </section>
 
-            <section className="border-b border-border pb-7">
+            <section className="border-b border-border pb-6">
               <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
-                02 / Architecture
+                02 / My Contribution
+              </h4>
+              <p className="mt-3 text-[15px] leading-[1.68] text-fg">
+                {study.contribution}
+              </p>
+            </section>
+
+            <section className="border-b border-border pb-6">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
+                03 / Architecture
               </h4>
               <p className="mt-3 text-[15px] leading-[1.68] text-fg-muted">
                 {study.architecture}
               </p>
             </section>
 
-            <section className="border-b border-border pb-7">
+            <section className="border-b border-border pb-6">
               <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
-                03 / Impact
+                04 / Impact
               </h4>
               <p className="mt-3 text-[15px] leading-[1.68] text-fg">
                 {study.impact}
               </p>
             </section>
 
-            <section className="border-b border-border pb-7">
+            <section className="border-b border-border pb-6">
               <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
-                04 / Engineering Notes
+                05 / Engineering Notes
               </h4>
               <ul className="mt-3 space-y-2.5">
                 {study.highlights.map((note) => (
@@ -179,7 +202,7 @@ export default function CaseStudyDrawer({
             </section>
 
             {study.snippet && (
-              <section className="border-b border-border pb-7">
+              <section className="border-b border-border pb-6">
                 <div className="flex items-center justify-between gap-3">
                   <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
                     {study.snippet.label}
@@ -210,7 +233,7 @@ export default function CaseStudyDrawer({
 
             <section>
               <h4 className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-subtle">
-                Stack &amp; Scope
+                Technologies
               </h4>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {study.tech.map((item) => (
@@ -267,7 +290,7 @@ export default function CaseStudyDrawer({
               onClick={onClose}
               className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-surface px-4 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong hover:bg-surface-subtle active:opacity-80"
             >
-              Request Walkthrough
+              Discuss This Project
             </a>
           </div>
         </div>

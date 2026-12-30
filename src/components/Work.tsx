@@ -16,7 +16,7 @@ import DesignLightbox from "@/components/DesignLightbox";
 
 function getCategoryCount(category: WorkCategory): number {
   if (category === "All") return CASE_STUDIES.length + DESIGN_WORKS.length;
-  if (category === "Design") return DESIGN_WORKS.length;
+  if (category === "Graphic Design") return DESIGN_WORKS.length;
   return CASE_STUDIES.filter((s) => s.category === category).length;
 }
 
@@ -101,9 +101,9 @@ export default function Work() {
     window.setTimeout(() => lastTriggerRef.current?.focus(), 0);
   };
 
-  const showCaseStudies = activeCategory !== "Design";
+  const showCaseStudies = activeCategory !== "Graphic Design";
   const showDesignGrid =
-    activeCategory === "All" || activeCategory === "Design";
+    activeCategory === "All" || activeCategory === "Graphic Design";
 
   const filteredStudies =
     activeCategory === "All"
@@ -117,7 +117,7 @@ export default function Work() {
       className="border-t border-border"
     >
       <div className="mx-auto max-w-[1120px] px-6 py-20 sm:px-8 sm:py-24">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 xl:flex-row xl:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
               02 / Selected Work
@@ -126,14 +126,14 @@ export default function Work() {
               id="work-heading"
               className="mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[32px]"
             >
-              Work &amp; Case Studies
+              Projects &amp; Case Studies
             </h2>
           </div>
 
           <div
             ref={listRef}
             role="tablist"
-            aria-label="Filter work by discipline"
+            aria-label="Filter work by category"
             className="relative inline-flex w-fit max-w-full flex-nowrap items-center overflow-x-auto rounded-md border border-border bg-surface-subtle p-1"
           >
             <span
@@ -176,125 +176,125 @@ export default function Work() {
 
         <div key={activeCategory} className="animate-fade-in mt-12 space-y-16">
           {showCaseStudies && (
-            <div>
-              <div className="divide-y divide-border border-y border-border">
-                {filteredStudies.map((study) => (
-                  <article
-                    key={study.id}
-                    className="-ml-4 grid grid-cols-1 gap-5 border-l-2 border-l-transparent py-6 pr-3 pl-4 transition-colors duration-150 hover:border-l-fg hover:bg-surface/80 sm:py-7 lg:grid-cols-12 lg:items-start lg:gap-8"
-                  >
-                    <div className="lg:col-span-3">
-                      <div className="flex items-center gap-2 font-mono text-xs text-fg-subtle tabular-nums">
-                        <span>{study.index}</span>
-                        <span aria-hidden="true">/</span>
-                        <span>{study.year}</span>
-                      </div>
-                      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-muted">
-                        {study.category}
-                      </p>
-                      <span className="mt-3 inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted">
-                        {study.liveUrl && (
-                          <span
-                            aria-hidden="true"
-                            className="h-[5px] w-[5px] rounded-full bg-emerald-600 dark:bg-emerald-400"
-                          />
-                        )}
-                        <span>{study.status}</span>
-                      </span>
+            <div className="divide-y divide-border border-y border-border">
+              {filteredStudies.map((study) => (
+                <article
+                  key={study.id}
+                  className="-ml-4 grid grid-cols-1 gap-5 border-l-2 border-l-transparent py-6 pr-3 pl-4 transition-colors duration-150 hover:border-l-fg hover:bg-surface/80 sm:py-7 lg:grid-cols-12 lg:items-start lg:gap-8"
+                >
+                  <div className="lg:col-span-3">
+                    <div className="flex items-center gap-2 font-mono text-xs text-fg-subtle tabular-nums">
+                      <span>{study.index}</span>
+                      <span aria-hidden="true">/</span>
+                      <span>{study.year}</span>
                     </div>
-
-                    <div className="lg:col-span-6">
-                      <h3 className="text-xl font-semibold tracking-[-0.02em] text-fg">
-                        {study.title}
-                      </h3>
-                      <p className="mt-1 font-mono text-xs text-fg-subtle">
-                        {study.role}
-                      </p>
-                      {study.repoName && (
-                        <p className="mt-1 font-mono text-[11px] text-fg-muted">
-                          Chikothe3rd/{study.repoName}
-                        </p>
+                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-muted">
+                      {study.category}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-sm border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] text-fg-muted">
+                      {study.liveUrl && (
+                        <span
+                          aria-hidden="true"
+                          className="h-[5px] w-[5px] rounded-full bg-emerald-600 dark:bg-emerald-400"
+                        />
                       )}
-                      <p className="mt-3 max-w-[58ch] text-[14px] leading-[1.65] text-fg-muted">
-                        {study.summary}
-                      </p>
-                      <ul className="mt-4 flex flex-wrap gap-1.5">
-                        {study.tech.map((item) => (
-                          <li
-                            key={item}
-                            className="rounded-sm border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-fg-muted"
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                      <span>{study.status}</span>
+                    </span>
+                  </div>
 
-                    <div className="flex flex-col items-start gap-4 lg:col-span-3 lg:items-end lg:text-right">
-                      <div className="space-y-1">
-                        {study.metrics.map((metric) => (
-                          <p
-                            key={metric.label}
-                            className="font-mono text-xs text-fg-muted tabular-nums"
-                          >
-                            <span className="font-medium text-fg">
-                              {metric.value}
-                            </span>{" "}
-                            {metric.label}
-                          </p>
-                        ))}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2 lg:justify-end">
-                        {study.liveUrl && (
-                          <a
-                            href={study.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/live inline-flex h-9 items-center gap-1 rounded-md bg-fg px-3 text-xs font-medium text-bg transition-opacity duration-150 hover:opacity-85 active:opacity-80"
-                          >
-                            <span>Live App</span>
-                            <ArrowUpRight
-                              size={13}
-                              strokeWidth={1.75}
-                              aria-hidden="true"
-                              className="transition-transform duration-150 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5"
-                            />
-                          </a>
-                        )}
-                        {study.githubUrl && (
-                          <a
-                            href={study.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/gh inline-flex h-9 items-center gap-1 rounded-md border border-border bg-bg px-3 text-xs font-medium text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg active:opacity-80"
-                          >
-                            <span>GitHub</span>
-                            <ArrowUpRight
-                              size={13}
-                              strokeWidth={1.75}
-                              aria-hidden="true"
-                              className="transition-transform duration-150 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5"
-                            />
-                          </a>
-                        )}
-                        <button
-                          type="button"
-                          onClick={(e) => openStudy(study, e.currentTarget)}
-                          className="group/btn inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong hover:bg-surface-subtle active:opacity-80 cursor-pointer"
+                  <div className="lg:col-span-6">
+                    <h3 className="text-xl font-semibold tracking-[-0.02em] text-fg">
+                      {study.title}
+                    </h3>
+                    <p className="mt-1 font-mono text-xs text-fg-subtle">
+                      {study.role}
+                      {study.repoName ? ` · Chikothe3rd/${study.repoName}` : ""}
+                    </p>
+                    <p className="mt-3 max-w-[58ch] text-[14px] leading-[1.65] text-fg-muted">
+                      {study.summary}
+                    </p>
+                    <p className="mt-2 max-w-[58ch] text-[12.5px] leading-[1.55] text-fg-subtle">
+                      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg-muted">
+                        Contribution:
+                      </span>{" "}
+                      {study.contribution}
+                    </p>
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {study.tech.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-sm border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-fg-muted"
                         >
-                          <span>Case Study</span>
-                          <ArrowRight
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-col items-start gap-4 lg:col-span-3 lg:items-end lg:text-right">
+                    <div className="space-y-1">
+                      {study.metrics.map((metric) => (
+                        <p
+                          key={metric.label}
+                          className="font-mono text-xs text-fg-muted tabular-nums"
+                        >
+                          <span className="font-medium text-fg">
+                            {metric.value}
+                          </span>{" "}
+                          {metric.label}
+                        </p>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                      {study.liveUrl && (
+                        <a
+                          href={study.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/live inline-flex h-9 items-center gap-1 rounded-md bg-fg px-3 text-xs font-medium text-bg transition-opacity duration-150 hover:opacity-85 active:opacity-80"
+                        >
+                          <span>Live App</span>
+                          <ArrowUpRight
                             size={13}
                             strokeWidth={1.75}
                             aria-hidden="true"
-                            className="transition-transform duration-150 group-hover/btn:translate-x-0.5"
+                            className="transition-transform duration-150 group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5"
                           />
-                        </button>
-                      </div>
+                        </a>
+                      )}
+                      {study.githubUrl && (
+                        <a
+                          href={study.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/gh inline-flex h-9 items-center gap-1 rounded-md border border-border bg-bg px-3 text-xs font-medium text-fg-muted transition-colors duration-150 hover:border-border-strong hover:text-fg active:opacity-80"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight
+                            size={13}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                            className="transition-transform duration-150 group-hover/gh:translate-x-0.5 group-hover/gh:-translate-y-0.5"
+                          />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={(e) => openStudy(study, e.currentTarget)}
+                        className="group/btn inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 text-xs font-medium text-fg transition-colors duration-150 hover:border-border-strong hover:bg-surface-subtle active:opacity-80 cursor-pointer"
+                      >
+                        <span>Case Study</span>
+                        <ArrowRight
+                          size={13}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                          className="transition-transform duration-150 group-hover/btn:translate-x-0.5"
+                        />
+                      </button>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                </article>
+              ))}
             </div>
           )}
 

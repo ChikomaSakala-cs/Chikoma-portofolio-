@@ -6,6 +6,14 @@ import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { downloadVCard } from "@/lib/vcard";
 
+const COLLAB_TOPICS = [
+  "Graduate software engineering roles",
+  "Software development collaborations",
+  "Startup partnerships",
+  "Technology & IT consulting",
+  "Speaking & mentorship opportunities",
+] as const;
+
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const [loading, setLoading] = useState(false);
@@ -95,18 +103,25 @@ export default function Contact() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-subtle">
-              05 / Contact
+              06 / Contact
             </p>
             <h2
               id="contact-heading"
               className="mt-2.5 text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[32px]"
             >
-              Get in Touch
+              Let&apos;s build something meaningful.
             </h2>
-            <p className="mt-4 max-w-[42ch] text-[14px] leading-[1.65] text-fg-muted">
-              Available for software engineering, AI/ML workflows, enterprise IT
-              support, and visual identity work.
-            </p>
+
+            <ul className="mt-5 space-y-1.5 text-[13.5px] text-fg-muted">
+              {COLLAB_TOPICS.map((topic) => (
+                <li key={topic} className="flex gap-2.5">
+                  <span aria-hidden="true" className="font-mono text-fg-subtle">
+                    —
+                  </span>
+                  <span>{topic}</span>
+                </li>
+              ))}
+            </ul>
 
             <dl className="mt-8 divide-y divide-border border-y border-border">
               <div className="flex items-center justify-between gap-4 py-3.5">
@@ -209,23 +224,33 @@ export default function Contact() {
               </div>
             </dl>
 
-            <button
-              type="button"
-              onClick={handleSaveVCard}
-              className="mt-6 inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-4 text-[13px] font-medium text-fg transition-colors duration-150 hover:border-border-strong cursor-pointer"
-            >
-              {savedCard ? (
-                <>
-                  <Check size={14} strokeWidth={2} aria-hidden="true" />
-                  <span className="font-mono text-xs">Saved Chikoma_Sakala.vcf</span>
-                </>
-              ) : (
-                <>
-                  <Download size={14} strokeWidth={1.75} aria-hidden="true" />
-                  <span>Save vCard (.vcf)</span>
-                </>
-              )}
-            </button>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a
+                href={PROFILE.cvUrl}
+                download="Chikoma_Sakala_CV.pdf"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-fg px-4 text-[13px] font-medium text-bg transition-opacity duration-150 hover:opacity-85"
+              >
+                <Download size={14} strokeWidth={1.75} aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleSaveVCard}
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-surface px-4 text-[13px] font-medium text-fg transition-colors duration-150 hover:border-border-strong cursor-pointer"
+              >
+                {savedCard ? (
+                  <>
+                    <Check size={14} strokeWidth={2} aria-hidden="true" />
+                    <span className="font-mono text-xs">Saved vCard</span>
+                  </>
+                ) : (
+                  <>
+                    <Download size={14} strokeWidth={1.75} aria-hidden="true" />
+                    <span>Save vCard (.vcf)</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -282,7 +307,7 @@ export default function Contact() {
                   name="subject"
                   type="text"
                   required
-                  placeholder="Project inquiry or role"
+                  placeholder="Role, collaboration, or project idea"
                   className="h-10 w-full rounded-md border border-border bg-bg px-3 text-[13px] text-fg placeholder:text-fg-subtle transition-colors duration-150 focus:border-fg focus:outline-none"
                 />
               </div>

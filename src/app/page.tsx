@@ -2,8 +2,9 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Story from "@/components/Story";
 import Work from "@/components/Work";
-import Background from "@/components/Background";
 import Experience from "@/components/Experience";
+import Background from "@/components/Background";
+import InnovationLab from "@/components/InnovationLab";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -15,8 +16,9 @@ export default function Home() {
         <Hero />
         <Story />
         <Work />
-        <Background />
         <Experience />
+        <Background />
+        <InnovationLab />
         <Contact />
       </main>
       <Footer />
